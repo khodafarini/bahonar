@@ -1,538 +1,471 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سامانه کاربرگ مهندسی مسیر شغلی - دانشکده شهید باهنر شیراز</title>
-<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-<style>
-  :root {
-    --primary: #1e3a8a;
-    --primary-light: #2563eb;
-    --accent: #d97706;
-    --dark: #0f172a;
-    --light: #f8fafc;
-    --border: #cbd5e1;
-    --text: #1e293b;
-    --success: #059669;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', Tahoma, sans-serif; }
-  body { background-color: #e2e8f0; color: var(--text); padding: 15px 10px; }
-
-  /* Toolbar */
-  .toolbar {
-    max-width: 210mm;
-    margin: 0 auto 15px auto;
-    background: #ffffff;
-    padding: 16px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-    border: 1px solid #cbd5e1;
-  }
-  .toolbar-title { font-size: 15px; font-weight: 800; color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
-  .auth-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-  .auth-input { flex: 1; min-width: 220px; padding: 10px 14px; border: 2px solid #94a3b8; border-radius: 8px; font-size: 13px; font-weight: bold; }
-  .auth-input:focus { border-color: var(--primary-light); outline: none; }
-  .btn { padding: 9px 15px; border-radius: 8px; border: none; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; }
-  .btn-primary { background: var(--primary); color: white; }
-  .btn-primary:hover { background: #172554; }
-  .btn-success { background: var(--success); color: white; }
-  .btn-success:hover { background: #047857; }
-  .btn-outline { background: white; color: var(--dark); border: 1.5px solid #94a3b8; }
-  .btn-outline:hover { background: #f1f5f9; }
-  .actions-row { display: flex; gap: 8px; flex-wrap: wrap; border-top: 1px dashed #cbd5e1; padding-top: 10px; }
-  .status-badge { font-size: 11.5px; padding: 3px 8px; border-radius: 6px; background: #e0f2fe; color: #0369a1; font-weight: 700; }
-
-  /* A4 Sheets */
-  .a4-page {
-    width: 210mm;
-    min-height: 297mm;
-    margin: 0 auto 20px auto;
-    background: #ffffff;
-    padding: 10mm;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-    position: relative;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  /* Sheet Header */
-  .sheet-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 2px solid var(--primary);
-    padding-bottom: 8px;
-    margin-bottom: 8px;
-  }
-  .header-titles h1 { font-size: 15px; color: var(--primary); font-weight: 900; }
-  .header-titles p { font-size: 10.5px; color: #475569; margin-top: 2px; }
-  .student-badge-box {
-    background: #f1f5f9;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 6px 12px;
-    text-align: right;
-    font-size: 11px;
-    line-height: 1.6;
-  }
-  .student-badge-box strong { color: var(--primary); }
-
-  /* Sections */
-  .section-block { margin-bottom: 8px; }
-  .section-title {
-    font-size: 12px;
-    font-weight: 800;
-    color: white;
-    background: var(--primary);
-    padding: 4px 10px;
-    border-radius: 5px;
-    margin-bottom: 6px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .section-subtitle { font-size: 9.5px; font-weight: normal; color: #cbd5e1; }
-
-  /* Form Fields */
-  .input-label { font-size: 10.5px; font-weight: 700; color: #334155; margin-bottom: 3px; display: block; }
-  .form-control {
-    width: 100%;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    padding: 6px 8px;
-    font-size: 11px;
-    line-height: 1.4;
-    background: #fafafa;
-    color: #0f172a;
-    transition: all 0.2s;
-  }
-  .form-control:focus { background: #ffffff; border-color: var(--primary); outline: none; box-shadow: 0 0 0 2px rgba(37,99,235,0.15); }
-  textarea.form-control { resize: none; }
-
-  /* Grid Layouts */
-  .aeiou-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-  .aeiou-col { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px; }
-  .aeiou-col h4 { font-size: 10.5px; font-weight: 800; color: var(--primary); text-align: center; margin-bottom: 4px; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; }
-  
-  .table-block { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-top: 4px; }
-  .table-block th { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 5px; font-weight: 800; text-align: right; }
-  .table-block td { border: 1px solid #cbd5e1; padding: 4px; vertical-align: top; }
-
-  /* Footer Notes */
-  .sheet-footer {
-    border-top: 1px solid #cbd5e1;
-    padding-top: 5px;
-    margin-top: 5px;
-    font-size: 9px;
-    color: #64748b;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  /* Print Rules */
-  @media print {
-    body { background: transparent; padding: 0; }
-    .toolbar { display: none !important; }
-    .a4-page {
-      width: 210mm;
-      height: 297mm;
-      margin: 0;
-      padding: 10mm;
-      box-shadow: none;
-      page-break-after: always;
-      break-after: page;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سامانه مهندسی مسیر شغلی و خودآفرینی | دانشکده فنی شهید باهنر شیراز</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap');
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --secondary: #0d9488;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --danger: #b91c1c;
+      --success: #15803d;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
     }
-    .form-control { border: none !important; background: transparent !important; padding: 2px !important; }
-    textarea.form-control { overflow: hidden; }
-  }
-</style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
+    body { background-color: var(--bg); color: var(--text); line-height: 1.7; padding-bottom: 90px; }
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: white; padding: 30px 20px; text-align: center; border-bottom: 4px solid var(--secondary);
+    }
+    .header h1 { font-size: 1.6rem; margin-bottom: 8px; font-weight: 800; }
+    .header p { font-size: 0.95rem; opacity: 0.9; }
+    .header .meta { display: flex; justify-content: center; gap: 15px; margin-top: 12px; font-size: 0.85rem; flex-wrap: wrap; }
+    .header .badge { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 20px; }
+    .container { max-width: 960px; margin: 25px auto; padding: 0 16px; }
+
+    .login-box {
+      background: var(--card-bg); border: 2px dashed var(--primary-light);
+      border-radius: var(--radius); padding: 25px; margin-bottom: 25px;
+      box-shadow: var(--shadow); text-align: center;
+    }
+    .login-box select {
+      font-size: 1.05rem; padding: 12px 18px; border-radius: 8px;
+      border: 1px solid var(--border); outline: none; width: 100%; max-width: 450px;
+      margin-top: 10px; background: #fff; cursor: pointer; font-weight: 600;
+    }
+
+    .notice-card {
+      background: #eff6ff; border-right: 5px solid var(--primary-light);
+      padding: 16px; border-radius: 8px; margin-bottom: 25px; font-size: 0.92rem;
+    }
+    .warning-box {
+      background: var(--accent-soft); border-right: 5px solid var(--accent);
+      padding: 16px; border-radius: 8px; margin-bottom: 25px; font-size: 0.92rem;
+    }
+    .warning-box strong { color: #92400e; display: block; margin-bottom: 5px; }
+
+    .section-card {
+      background: var(--card-bg); border-radius: var(--radius);
+      padding: 24px; margin-bottom: 25px; box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+    }
+    .section-title {
+      font-size: 1.25rem; font-weight: 800; color: var(--primary);
+      margin-bottom: 15px; display: flex; align-items: center; gap: 8px;
+      border-bottom: 2px solid #e2e8f0; padding-bottom: 8px;
+    }
+
+    .info-table {
+      width: 100%; border-collapse: collapse; margin-bottom: 15px; font-size: 0.95rem;
+    }
+    .info-table td {
+      padding: 10px 14px; border: 1px solid var(--border);
+    }
+    .info-table td.label {
+      background: #f1f5f9; font-weight: 700; width: 22%; color: #334155;
+    }
+    .info-table td.val { background: #fff; }
+
+    .q-item { margin-bottom: 20px; }
+    .q-item label { display: block; font-weight: 700; margin-bottom: 8px; font-size: 0.95rem; color: #1e293b; }
+    .q-item .hint { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px; display: block; }
+    .q-item textarea, .q-item input[type="text"] {
+      width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border);
+      font-size: 0.95rem; font-family: inherit; line-height: 1.6; transition: border-color 0.2s;
+    }
+    .q-item textarea:focus, .q-item input[type="text"]:focus {
+      outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+    }
+    .q-item textarea { min-height: 85px; resize: vertical; }
+
+    .matrix-tbl {
+      width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem;
+    }
+    .matrix-tbl th, .matrix-tbl td {
+      border: 1px solid var(--border); padding: 10px; text-align: center;
+    }
+    .matrix-tbl th { background: #f8fafc; font-weight: 700; color: #334155; }
+    .matrix-tbl input {
+      width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit;
+    }
+
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+      border-top: 1px solid #cbd5e1; padding: 12px 20px;
+      display: flex; justify-content: center; gap: 12px; z-index: 999; flex-wrap: wrap;
+    }
+    .btn {
+      padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; border: none; transition: transform 0.1s, opacity 0.2s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-bale { background: #00875a; color: white; }
+    .btn-bale:hover { background: #006644; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-secondary { background: #475569; color: white; }
+    .btn-backup { background: #0284c7; color: white; }
+    .btn-print { background: #64748b; color: white; }
+
+    .auto-save-status {
+      display: inline-block; font-size: 0.8rem; color: var(--success);
+      margin-top: 8px; font-weight: 600;
+    }
+
+    @media print {
+      body { padding-bottom: 0; background: #fff; }
+      .header, .login-box, .notice-card, .warning-box, .bottom-bar { display: none !important; }
+      .section-card { box-shadow: none !important; border: 1px solid #000 !important; margin-bottom: 15px; page-break-inside: avoid; }
+    }
+  </style>
 </head>
 <body>
 
-<div class="toolbar">
-  <div class="toolbar-title">
-    <span>🎓 پنل مهندسی مسیر شغلی و خودآفرینی (دانشکده فنی باهنر شیراز)</span>
-    <span id="syncStatus" class="status-badge">آماده ورود اطلاعات</span>
-  </div>
-  
-  <div class="auth-row">
-    <input type="text" id="authKey" class="auth-input" placeholder="شماره دانشجویی یا کد پرونده (مثال: STD-01 یا 1231085907020)">
-    <button class="btn btn-primary" onclick="loadStudentData()">🔍 بارگذاری پرونده من</button>
-  </div>
+  <header class="header">
+    <h1>سامانه مهندسی مسیر شغلی و خودآفرینی</h1>
+    <p>دانشکده فنی و حرفه‌ای شهید باهنر شیراز — نیمسال اول ۱۴۰۴-۱۴۰۵</p>
+    <div class="meta">
+      <span class="badge">مدرس: استاد مهندس رحیم خورشیدی</span>
+      <span class="badge">روش‌شناسی: متد خودآفرینی و رویکرد لین‌استارتاپ</span>
+      <span class="badge">کاربرگ شماره ۱: ممیزی سرمایه و کاوش میدانی</span>
+    </div>
+  </header>
 
-  <div class="actions-row">
-    <button class="btn btn-success" onclick="copyFullReportForAI()">📋 کپی پرونده جهت ارسال به استاد و تحلیل AI</button>
-    <button class="btn btn-outline" onclick="downloadJSON()">💾 دانلود فایل پرونده (JSON)</button>
-    <button class="btn btn-outline" onclick="window.print()">🖨️ چاپ کاربرگ / خروجی PDF</button>
-  </div>
-</div>
+  <div class="container">
 
-<!-- ===================== PAGE 1 ===================== -->
-<div class="a4-page" id="page1">
-  <div>
-    <div class="sheet-header">
-      <div class="header-titles">
-        <h1>کاربرگ جامع ممیزی دارایی‌ها و طراحی مسیر شغلی (متد خودآفرینی)</h1>
-        <p>مدرس: مهندس رحیم خورشیدی | دانشکده فنی و حرفه‌ای شهید باهنر شیراز</p>
-      </div>
-      <div class="student-badge-box">
-        <div>نام دانشجو: <strong id="dispName">مهدی عباسی</strong></div>
-        <div>شماره دانشجویی: <strong id="dispStdId">1231085907020</strong> | کد: <strong id="dispCode">STD-01</strong></div>
-        <div>رشته: <span id="dispMajor">مهندسی کامپیوتر</span></div>
-      </div>
+    <div class="login-box">
+      <label for="studentSelect" style="font-weight: 700; color: #1e3a8a; font-size: 1.1rem; display: block;">
+        👈 مرحله اول: پرونده خود را انتخاب کنید
+      </label>
+      <select id="studentSelect" onchange="loadStudent(this.value)">
+        <option value="">-- برای بارگذاری پرونده، نام یا کد خود را انتخاب کنید --</option>
+      </select>
+      <div id="saveIndicator" class="auto-save-status"></div>
     </div>
 
-    <!-- ایستگاه ۱ -->
-    <div class="section-block">
-      <div class="section-title">
-        <span>ایستگاه ۱: کوله‌پشتی دارایی‌های زیسته من (مدل AEIOU)</span>
-        <span class="section-subtitle">دارایی‌های در دسترس بدون نیاز به وام و سرمایه نقدی</span>
-      </div>
-      <div class="aeiou-grid">
-        <div class="aeiou-col">
-          <h4>(A) اقدام‌ها و مهارت‌ها</h4>
-          <textarea id="aeiou_a" class="form-control" rows="8" placeholder="چه کارهایی بلدید دست‌به‌آچار یا نرم‌افزاری انجام دهید؟ سوابق کار عملی..."></textarea>
-        </div>
-        <div class="aeiou-col">
-          <h4>(E) اکولوژی و زیست‌بوم</h4>
-          <textarea id="aeiou_e" class="form-control" rows="8" placeholder="محل سکونت، نزدیکی به شهرک صنعتی، کارگاه‌ها، بازار و بافت جغرافیایی شیراز..."></textarea>
-        </div>
-        <div class="aeiou-col">
-          <h4>(I) ارتباطات واقعی</h4>
-          <textarea id="aeiou_i" class="form-control" rows="8" placeholder="چه افراد حقیقی در فامیل یا صنف دارید که شماره‌شان در گوشی‌تان است؟"></textarea>
-        </div>
-        <div class="aeiou-col">
-          <h4>(O) اشیاء و ابزارها</h4>
-          <textarea id="aeiou_o" class="form-control" rows="8" placeholder="لپ‌تاپ، ابزار دستی، وسیله نقلیه، نرم‌افزارهای تخصصی تحت تسلط..."></textarea>
-        </div>
-        <div class="aeiou-col">
-          <h4>(U) علایق و انگیزاننده‌ها</h4>
-          <textarea id="aeiou_u" class="form-control" rows="8" placeholder="انرژی روانی، کنجکاوی شخصی و سبک کاری مورد علاقه..."></textarea>
-        </div>
-      </div>
+    <div class="notice-card">
+      <strong>دانشجوی گرامی؛</strong> پاسخ‌های شما با تایپ کردن به‌صورت <u>خودکار در مرورگر دستگاه ذخیره می‌شود</u>. 
+      پس از تکمیل اطلاعات، با فشردن دکمه سبز رنگ پایین صفحه، پرونده خود را کپی کرده و در <strong>پیام‌رسان بله</strong> برای استاد ارسال نمایید.
     </div>
 
-    <!-- ایستگاه ۲ -->
-    <div class="section-block">
-      <div class="section-title">
-        <span>ایستگاه ۲: طراحی ۳ سناریوی مسیر شغلی بر پایه کوله‌پشتی دارایی‌ها</span>
-        <span class="section-subtitle">ترکیب خلاقانه دارایی‌های پنج‌گانه بالا</span>
-      </div>
-      <table class="table-block">
-        <thead>
+    <div class="warning-box">
+      <strong>⚠️ اخطار اصالت میدانی و ممنوعیت انشانویسی:</strong>
+      تحقیقات این کاربرگ بر مبنای <strong>واقعیت صنف و بازار شیراز</strong> است. استفاده از پاسخ‌های کلیشه‌ای و ساختگی هوش مصنوعی منجر به رد پرونده خواهد شد. ثبت دقیق نام صنف، استناد و شواهد گفتگوها الزامی است.
+    </div>
+
+    <form id="portfolioForm">
+
+      <!-- مشخصات پرونده -->
+      <section class="section-card">
+        <h2 class="section-title">📌 مشخصات پرونده هویتی</h2>
+        <table class="info-table">
           <tr>
-            <th style="width: 15%;">سناریو</th>
-            <th style="width: 35%;">عنوان مسیر شغلی و خدمت محوری</th>
-            <th style="width: 35%;">دارایی‌های کلیدی اهرم‌شده از کوله‌پشتی</th>
-            <th style="width: 15%;">امتیاز امکان‌پذیری (۱ تا ۱۰)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>سناریوی الف (محافظه‌کارانه)</strong></td>
-            <td><textarea id="scenA_title" class="form-control" rows="3" placeholder="خدمت فوری با کمترین ریسک و بالاترین تسلط..."></textarea></td>
-            <td><textarea id="scenA_assets" class="form-control" rows="3" placeholder="کدام دارایی‌ها اهرم شده‌اند؟"></textarea></td>
-            <td><input type="number" id="scenA_score" class="form-control" min="1" max="10" placeholder="نمره"></td>
+            <td class="label">نام و نام خانوادگی</td>
+            <td class="val" id="dispName">-</td>
+            <td class="label">کد پرونده کلاس</td>
+            <td class="val" id="dispCode">-</td>
           </tr>
           <tr>
-            <td><strong>سناریوی ب (رشد متوازن)</strong></td>
-            <td><textarea id="scenB_title" class="form-control" rows="3" placeholder="خدمتی نیازمند تلفیق دو مهارت یا اتصال به یک صنف محلی..."></textarea></td>
-            <td><textarea id="scenB_assets" class="form-control" rows="3" placeholder="کدام دارایی‌ها اهرم شده‌اند؟"></textarea></td>
-            <td><input type="number" id="scenB_score" class="form-control" min="1" max="10" placeholder="نمره"></td>
+            <td class="label">رشته تحصیلی</td>
+            <td class="val" id="dispMajor">-</td>
+            <td class="label">دانشکده</td>
+            <td class="val">فنی و حرفه‌ای شهید باهنر شیراز</td>
           </tr>
-          <tr>
-            <td><strong>سناریوی ج (بلندپروازانه)</strong></td>
-            <td><textarea id="scenC_title" class="form-control" rows="3" placeholder="ایده مبتنی بر نوآوری و حل یک مسئله پیچیده‌تر..."></textarea></td>
-            <td><textarea id="scenC_assets" class="form-control" rows="3" placeholder="کدام دارایی‌ها اهرم شده‌اند؟"></textarea></td>
-            <td><input type="number" id="scenC_score" class="form-control" min="1" max="10" placeholder="نمره"></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+        </table>
+      </section>
+
+      <!-- بخش اول: ممیزی ۵ سرمایه -->
+      <section class="section-card">
+        <h2 class="section-title">۱. ممیزی سرمایه‌های درونی و بیرونی (جعبه‌ابزار شما)</h2>
+        
+        <div class="q-item">
+          <label>سرمایه انسانی (تخصص‌ها، مهارت‌های سخت‌افزاری و نرم‌افزاری، علایق شغلی):</label>
+          <span class="hint">چه کارهایی بلدید که نیاز به آموزش مجدد ندارید؟ در چه حوزه‌ای دست به آچارید؟</span>
+          <textarea id="f_human" placeholder="مثال: مسلط به پایتون مقدماتی، کار با ابزار شبکه، علاقه‌مند به هوشمندسازی ساختمان..."></textarea>
+        </div>
+
+        <div class="q-item">
+          <label>سرمایه روان‌شناختی (تاب‌آوری، امید، خودکارآمدی و حل مسئله):</label>
+          <span class="hint">در شرایط ابهام و شکست کاری چقدر طاقت می‌آورید؟ تجربه حل یک بحران شخصی یا فنی.</span>
+          <textarea id="f_psych" placeholder="مثال: در پروژه‌های فشرده روحیه بالایی دارم؛ تجربه یک کار تیمی دانشجویی سخت..."></textarea>
+        </div>
+
+        <div class="q-item">
+          <label>سرمایه اجتماعی و شبکه‌ای (آشنایان، اقوام صنف‌دار، روابط با بازار):</label>
+          <span class="hint">کدام اقوام، دوستان یا اساتید می‌توانند پل ارتباط شما با صنف یا کارفرمایان شیراز باشند؟</span>
+          <textarea id="f_social" placeholder="مثال: دایی من در صنف قطعات برق خیابان قاآنی مغازه دارد؛ دوستم در پاساژ ملاصدرا خدمات کامپیوتر دارد..."></textarea>
+        </div>
+
+        <div class="q-item">
+          <label>سرمایه مالی و زیرساختی (امکانات، لپ‌تاپ، موتور، فضای کار شخصی):</label>
+          <span class="hint">چه ابزارهایی هم‌اکنون در دسترستان است؟</span>
+          <textarea id="f_financial" placeholder="مثال: لپ‌تاپ Core i5، وسیله نقلیه برای تردد شهری، امکان استفاده از کارگاه دانشکده..."></textarea>
+        </div>
+      </section>
+
+      <!-- بخش دوم: کاوش صنف و مسئله واقعی -->
+      <section class="section-card">
+        <h2 class="section-title">۲. کاوش میدانی، صنف هدف و درد واقعی بازار (در شیراز)</h2>
+
+        <div class="q-item">
+          <label>عنوان دقیق صنف یا کسب‌وکار هدف میدانی:</label>
+          <input type="text" id="f_market" placeholder="مثال: دفاتر حسابداری خیابان مشیر فاطمی / کارگاه‌های تابلوبرق شهرک صنعتی / فروشگاه‌های کامپیوتر ملاصدرا">
+        </div>
+
+        <div class="q-item">
+          <label>گزارش ۳ گفتگو و پرس‌وجوی میدانی واقعی با شاغلین صنف:</label>
+          <span class="hint">نام صنف، مکان، شخص گفتگو شونده و درد اصلی بیان‌شده توسط ایشان (بدون نظریه‌پردازی ذهنی):</span>
+          <textarea id="f_interviews" rows="5" placeholder="۱- مراجعه به فروشگاه برق... طرف صحبت: آقای ...؛ گلایه داشتند که نصاب باوجدان کابل‌کشی کم است.
+۲- گفتگو با مدیر شرکت حسابداری... گلایه از عدم آشنایی فارغ‌التحصیلان با سامانه مودیان.
+۳-..."></textarea>
+        </div>
+
+        <div class="q-item">
+          <label>درد پنهان و واقعی که حاضرند برای حل آن پول بپردازند (Problem):</label>
+          <textarea id="f_pain" placeholder="توضیح دهید بازار دقیقاً از چه چیزی می‌نالد و کجای کارش می‌لنگد؟"></textarea>
+        </div>
+      </section>
+
+      <!-- بخش سوم: سناریوی راهکار پیشنهادی -->
+      <section class="section-card">
+        <h2 class="section-title">۳. سناریوسازی راهکار حداقلی (پذیرش ارزش پیشنهادی)</h2>
+
+        <div class="q-item">
+          <label>ایده یا پیشنهاد خدمات شما برای پاسخ به این نیاز (MVP Service):</label>
+          <span class="hint">ساده‌ترین و سریع‌ترین خدمتی که با تخصص خودتان می‌توانید طی ۳ هفته آینده ارائه دهید چیست؟</span>
+          <textarea id="f_solution" placeholder="مثال: ارائه چک‌لیست عیب‌یابی شبکه مغازه‌ها و پشتیبانی هفته‌ای یکبار با قیمت مناسب..."></textarea>
+        </div>
+
+        <div class="q-item">
+          <label>چرا این پیشنهاد روی زمین نمی‌ماند؟ (مزیت میدانی شما):</label>
+          <textarea id="f_advantage" placeholder="به دلیل ارتباط خانوادگی در این صنف، شناخت دقیق قطعات و قیمت رقابتی‌تر..."></textarea>
+        </div>
+      </section>
+
+      <!-- بخش چهارم: مستندسازی شواهد عینی -->
+      <section class="section-card">
+        <h2 class="section-title">۴. مستندسازی شواهد میدانی جهت تایید اصالت</h2>
+        <div class="q-item">
+          <label>شواهد ارتباط واقعی شما (شماره تماس پوشیده‌شده یا نام و آدرس مغازه/شرکت طرف گفتگو):</label>
+          <span class="hint">برای اثبات حضور میدانی، اطلاعات تماس نیمه‌پوشیده یا مشخصات فاکتور/محل را قید کنید:</span>
+          <textarea id="f_evidence" placeholder="مثال: شرکت داده‌پردازان واقع در خیابان ملاصدرا - شماره تماس مدیریت: 0917***4321"></textarea>
+        </div>
+      </section>
+
+    </form>
   </div>
 
-  <div class="sheet-footer">
-    <span>صفحه ۱ از ۲ | کاربرگ ممیزی دارایی و سناریونویسی شغلی</span>
-    <span>دانشکده شهید باهنر شیراز - نیم‌سال تحصیلی ۱۴۰۵</span>
-  </div>
-</div>
-
-<!-- ===================== PAGE 2 ===================== -->
-<div class="a4-page" id="page2">
-  <div>
-    <div class="sheet-header">
-      <div class="header-titles">
-        <h1>اعتبارسنجی میدانی (تست مامان) و بوم خدمت حداقلی (MVL)</h1>
-        <p>ارزیابی روبرو شدن با بازار واقعی و خروج از توهم دانایی</p>
-      </div>
-      <div class="student-badge-box">
-        <span id="dispName2">مهدی عباسی</span> | پرونده: <span id="dispCode2">STD-01</span>
-      </div>
-    </div>
-
-    <!-- ایستگاه ۳ -->
-    <div class="section-block">
-      <div class="section-title">
-        <span>ایستگاه ۳: مواجهه واقعی با بازار و تست مامان (The Mom Test)</span>
-        <span class="section-subtitle">شواهد تعامل مستقیم با شخص حقیقی در صنف هدف</span>
-      </div>
-      <table class="table-block">
-        <tr>
-          <td style="width: 50%;">
-            <label class="input-label">مشخصات مخاطب مصاحبه‌شده (شخص حقیقی):</label>
-            <input type="text" id="mom_person" class="form-control" placeholder="نام و سمت (مثال: آقای کریمی - مدیر کارگاه تزریق یا عمو پیمانکار)">
-            <label class="input-label" style="margin-top: 5px;">شماره تماس / لینک ارتباطی:</label>
-            <input type="text" id="mom_contact" class="form-control" placeholder="مثال: 0917***4567 یا آدرس کارگاه">
-          </td>
-          <td style="width: 50%;">
-            <label class="input-label">نوع سند تعامل پیوست‌شده:</label>
-            <textarea id="mom_proof" class="form-control" rows="3" placeholder="اسکرین‌شات چت، خلاصه وویس، تصویر حضور مشترک در محل..."></textarea>
-          </td>
-        </tr>
-        <tr>
-          <td colspan="2">
-            <label class="input-label">درد و اصطکاک واقعی کشف‌شده از زبان خود مشتری (بدون تبلیغ خدمت شما):</label>
-            <textarea id="mom_pain" class="form-control" rows="4" placeholder="طرف دقیقاً از چه چیزی شاکی بود؟ چقدر زمان یا هزینه بابت این مشکل هدر می‌دهد؟"></textarea>
-          </td>
-        </tr>
-      </table>
-    </div>
-
-    <!-- ایستگاه ۴ -->
-    <div class="section-block">
-      <div class="section-title">
-        <span>ایستگاه ۴: طراحی بوم خدمت حداقلی قابل فروش (MVL)</span>
-        <span class="section-subtitle">پیشنهادی که در ۴۸ ساعت آینده می‌توان برایش پیش‌پرداخت گرفت</span>
-      </div>
-      <table class="table-block">
-        <tr>
-          <td style="width: 50%;">
-            <label class="input-label">عنوان دقیق خدمت قابل ارائه (نه کالا، نه رویاپردازی):</label>
-            <input type="text" id="mvl_title" class="form-control" placeholder="مثال: عیب‌یابی و نقشه مجدد سیستم تابلوی کنترل کارگاه">
-            <label class="input-label" style="margin-top: 5px;">مشتری هدف مشخص و بخش‌بندی‌شده:</label>
-            <input type="text" id="mvl_target" class="form-control" placeholder="دقیقاً چه کسی خریدار این خدمت در شیراز است؟">
-          </td>
-          <td style="width: 50%;">
-            <label class="input-label">ارزش ملموس خلق‌شده برای مشتری:</label>
-            <textarea id="mvl_value" class="form-control" rows="4" placeholder="چگونه درد کشف‌شده در ایستگاه ۳ را تسکین می‌دهید؟"></textarea>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <label class="input-label">مدل قیمت‌گذاری و درآمدزایی:</label>
-            <textarea id="mvl_price" class="form-control" rows="3" placeholder="مبلغ پیشنهادی و نحوه دریافت پیش‌پرداخت اولیه..."></textarea>
-          </td>
-          <td>
-            <label class="input-label">اقدام فوری ۴۸ ساعته جهت بستن اولین توافق:</label>
-            <textarea id="mvl_action" class="form-control" rows="3" placeholder="فردا صبح ساعت ۹ دقیقاً چه گامی برای تماس یا مراجعه برمی‌دارید؟"></textarea>
-          </td>
-        </tr>
-      </table>
-    </div>
-
-    <!-- تعهد عاملیت -->
-    <div class="section-block" style="background: #f8fafc; border: 1px dashed var(--primary); padding: 8px; border-radius: 6px;">
-      <label class="input-label" style="color: var(--primary);">میثاق‌نامه عاملیت کارآفرینانه:</label>
-      <p style="font-size: 10px; color: #475569; line-height: 1.5;">
-        «من متعهد می‌شوم مسیر شغلی‌ام را بر پایه دارایی‌های واقعی خود بسازم و منتظر وام، استخدام تضمینی یا شانس نمانم. شواهد ثبت‌شده در این کاربرگ بازتاب تماس واقعی من با بازار کار است.»
-      </p>
-    </div>
+  <!-- نوار ابزار پایین صفحه -->
+  <div class="bottom-bar">
+    <button type="button" class="btn btn-bale" onclick="copyPortfolioForBale()">
+      📋 کپی پرونده (جهت ارسال به استاد در بله)
+    </button>
+    <button type="button" class="btn btn-backup" onclick="exportDataJSON()">
+      💾 دانلود نسخه پشتیبان (جهت آرشیو شخصی)
+    </button>
+    <button type="button" class="btn btn-print" onclick="window.print()">
+      🖨️ چاپ / ذخیره PDF
+    </button>
   </div>
 
-  <div class="sheet-footer">
-    <span>صفحه ۲ از ۲ | بوم خدمت و شواهد تعامل میدانی</span>
-    <span>سامانه ارزیابی هوشمند خودآفرینی</span>
-  </div>
-</div>
+  <script>
+    // پایگاه ۳۶ دانشجوی دانشکده شهید باهنر شیراز
+    const students = [
+      { code: "STD-01", name: "محمدمهدی احمدی", major: "مهندسی کامپیوتر (نرم‌افزار)" },
+      { code: "STD-02", name: "علیرضا اسکندری", major: "مهندسی کامپیوتر (نرم‌افزار)" },
+      { code: "STD-03", name: "امیرحسین انصاری", major: "مهندسی کامپیوتر (شبکه)" },
+      { code: "STD-04", name: "رضا باقری", major: "مهندسی کامپیوتر (نرم‌افزار)" },
+      { code: "STD-05", name: "محمد بهرامی", major: "مهندسی برق و الکترونیک" },
+      { code: "STD-06", name: "سینا پروین", major: "مهندسی کامپیوتر (نرم‌افزار)" },
+      { code: "STD-07", name: "دانیال تاجیک", major: "مهندسی برق صنعتی" },
+      { code: "STD-08", name: "محمد تقوی", major: "حسابداری و مدیریت مالی" },
+      { code: "STD-09", name: "امیررضا جوکار", major: "مهندسی کامپیوتر (نرم‌افزار)" },
+      { code: "STD-10", name: "حسین چراغی", major: "مهندسی کامپیوتر (فناوری اطلاعات)" },
+      { code: "STD-11", name: "مهدی حسینی", major: "مهندسی برق (تاسیسات)" },
+      { code: "STD-12", name: "ابوالفضل حیدری", major: "مهندسی کامپیوتر (نرم‌افزار)" },
+      { code: "STD-13", name: "علی خادمی", major: "حسابداری و امور مالیاتی" },
+      { code: "STD-14", name: "محمدرضا خسروی", major: "مهندسی برق صنعتی" },
+      { code: "STD-15", name: "پارسا دارابی", major: "مهندسی کامپیوتر (سخت‌افزار)" },
+      { code: "STD-16", name: "احمدرضا دهقان", major: "مهندسی برق و الکترونیک" },
+      { code: "STD-17", name: "امیرمحمد رحیمی", major: "حسابداری بازرگانی" },
+      { code: "STD-18", name: "صادق رستمی", major: "مهندسی کامپیوتر (نرم‌افزار)" },
+      { code: "STD-19", name: "عرفان رضایی", major: "مهندسی کامپیوتر (هوش مصنوعی)" },
+      { code: "STD-20", name: "سید محمد زارع", major: "مهندسی برق (شبکه‌های توزیع)" },
+      { code: "STD-21", name: "امیرحسین زراعت‌کار", major: "مهندسی کامپیوتر (نرم‌افزار)" },
+      { code: "STD-22", name: "حمید سجادی", major: "مهندسی برق و ابزار دقیق" },
+      { code: "STD-23", name: "نیما شجاعی", major: "حسابداری" },
+      { code: "STD-24", name: "محمدرضا شکوهی", major: "مهندسی کامپیوتر (نرم‌افزار)" },
+      { code: "STD-25", name: "علی صادقی", major: "مهندسی کامپیوتر (شبکه)" },
+      { code: "STD-26", name: "امیرحسین طاهری", major: "مهندسی برق صنعتی" },
+      { code: "STD-27", name: "علیرضا عباسی", major: "مهندسی برق (تاسیسات)" },
+      { code: "STD-28", name: "محمدامین عزیزی", major: "حسابداری شرکت‌ها" },
+      { code: "STD-29", name: "سروش غلامی", major: "مهندسی کامپیوتر (نرم‌افزار)" },
+      { code: "STD-30", name: "میلاد فرهمند", major: "مهندسی کامپیوتر (فناوری اطلاعات)" },
+      { code: "STD-31", name: "امیررضا قاسمی", major: "مهندسی برق الکترونیک" },
+      { code: "STD-32", name: "فرهاد کریمی", major: "حسابداری" },
+      { code: "STD-33", name: "متین محمودی", major: "مهندسی کامپیوتر (سخت‌افزار)" },
+      { code: "STD-34", name: "امیرحسین مرادی", major: "مهندسی کامپیوتر (نرم‌افزار)" },
+      { code: "STD-35", name: "سید علی موسوی", major: "مهندسی کامپیوتر (نرم‌افزار)" },
+      { code: "STD-36", name: "یاسین نجفی", major: "مهندسی برق صنعتی" }
+    ];
 
-<script>
-// دیتابیس ۳۶ دانشجوی شهید باهنر
-const STUDENTS = [
-  { id: "STD-01", stdId: "1231085907020", name: "مهدی عباسی", major: "مهندسی کامپیوتر" },
-  { id: "STD-02", stdId: "1231085907010", name: "امیرعباس حیات داوودی", major: "مهندسی کامپیوتر" },
-  { id: "STD-03", stdId: "2130085907009", name: "عرفان خالصی", major: "مهندسی کامپیوتر" },
-  { id: "STD-04", stdId: "1231085907029", name: "حمیدرضا موصلی زاده", major: "مهندسی کامپیوتر" },
-  { id: "STD-05", stdId: "1230085907007", name: "علی پرتو", major: "کامپیوتر - هوش مصنوعی" },
-  { id: "STD-06", stdId: "2131085907028", name: "ناصر شاهین", major: "کامپیوتر نرم‌افزار" },
-  { id: "STD-07", stdId: "1230085907028", name: "ارشیا مقدسی", major: "مهندسی کامپیوتر" },
-  { id: "STD-08", stdId: "1230085907025", name: "رضا محسنی اصل", major: "مهندسی نرم افزار" },
-  { id: "STD-09", stdId: "1131085907001", name: "محمدحسین ابراهیمی", major: "مهندسی کامپیوتر" },
-  { id: "STD-10", stdId: "1231085907026", name: "علیرضا محمدزاده", major: "مهندسی کامپیوتر" },
-  { id: "STD-11", stdId: "1231085907501", name: "علیرضا عوض‌آقایی", major: "مهندسی کامپیوتر" },
-  { id: "STD-12", stdId: "2131085907017", name: "کسری لطفی", major: "کامپیوتر نرم‌افزار" },
-  { id: "STD-13", stdId: "2131085907019", name: "جواد صالح زاده", major: "مهندسی کامپیوتر" },
-  { id: "STD-14", stdId: "4211085373014", name: "محمد امین عباسی", major: "حسابداری" },
-  { id: "STD-15", stdId: "41137308534",   name: "بنیامین بیگی", major: "حسابداری" },
-  { id: "STD-16", stdId: "4111085373018", name: "امیر محمد میرزایی", major: "حسابداری" },
-  { id: "STD-17", stdId: "4111085373031", name: "علی اصغر راستی", major: "حسابداری" },
-  { id: "STD-18", stdId: "411085373024",  name: "حسین شریفی", major: "حسابداری" },
-  { id: "STD-19", stdId: "4111085373030", name: "محمدجواد فیروزپور", major: "حسابداری" },
-  { id: "STD-20", stdId: "4111085373039", name: "رامین زارعی", major: "حسابداری" },
-  { id: "STD-21", stdId: "4210085373014", name: "محمد عبادت", major: "حسابداری" },
-  { id: "STD-22", stdId: "4111085373032", name: "ایلیا شعبان فرد", major: "حسابداری" },
-  { id: "STD-23", stdId: "4111085373033", name: "محمد مهدی کارگر", major: "حسابداری" },
-  { id: "STD-24", stdId: "4111085373020", name: "سید حسین نسیمی", major: "حسابداری" },
-  { id: "STD-25", stdId: "4110085373004", name: "هومن یزدانجو", major: "حسابداری" },
-  { id: "STD-26", stdId: "4210085373011", name: "امیر محمد علیزاده", major: "حسابداری" },
-  { id: "STD-27", stdId: "4111085373040", name: "عادل احراری", major: "حسابداری" },
-  { id: "STD-28", stdId: "4111085373019", name: "علی صادق نژادیان", major: "کاردانی حسابداری" },
-  { id: "STD-29", stdId: "4111085373029", name: "مهدی اسماعیلی", major: "حسابداری" },
-  { id: "STD-30", stdId: "7912112",        name: "رحیم خورشیدی", major: "حسابداری" },
-  { id: "STD-31", stdId: "4210085373013", name: "ابوالفضل عباسی", major: "حسابداری" },
-  { id: "STD-32", stdId: "4111085373026", name: "امین صالحی", major: "حسابداری" },
-  { id: "STD-33", stdId: "4210085373008", name: "محمد حسین عسکرنژاد", major: "حسابداری" },
-  { id: "STD-34", stdId: "4110085373502", name: "امیرمحمد کمالی", major: "حسابداری" },
-  { id: "STD-35", stdId: "7912112-2",      name: "مهرزاد قشقایی", major: "مهندسی برق" },
-  { id: "STD-36", stdId: "7912112-3",      name: "رهی قشقایی", major: "مهندسی برق" }
-];
+    const fields = ['f_human', 'f_psych', 'f_social', 'f_financial', 'f_market', 'f_interviews', 'f_pain', 'f_solution', 'f_advantage', 'f_evidence'];
+    let currentStudent = null;
 
-let currentStudent = STUDENTS[0];
-
-const fields = [
-  'aeiou_a', 'aeiou_e', 'aeiou_i', 'aeiou_o', 'aeiou_u',
-  'scenA_title', 'scenA_assets', 'scenA_score',
-  'scenB_title', 'scenB_assets', 'scenB_score',
-  'scenC_title', 'scenC_assets', 'scenC_score',
-  'mom_person', 'mom_contact', 'mom_proof', 'mom_pain',
-  'mvl_title', 'mvl_target', 'mvl_value', 'mvl_price', 'mvl_action'
-];
-
-function loadStudentData() {
-  const query = document.getElementById('authKey').value.trim().toLowerCase();
-  if (!query) {
-    alert("لطفاً شماره دانشجویی یا کد پرونده خود را وارد کنید.");
-    return;
-  }
-  const found = STUDENTS.find(s => s.id.toLowerCase() === query || s.stdId === query);
-  if (found) {
-    currentStudent = found;
-    applyStudentInfo();
-    loadFromLocalStorage();
-    showStatus("پرونده با موفقیت بازخوانی شد ✅");
-  } else {
-    alert("دانشجویی با این مشخصات یافت نشد. کد نمونه: STD-01 یا شماره دانشجویی");
-  }
-}
-
-function applyStudentInfo() {
-  document.getElementById('dispName').innerText = currentStudent.name;
-  document.getElementById('dispStdId').innerText = currentStudent.stdId;
-  document.getElementById('dispCode').innerText = currentStudent.id;
-  document.getElementById('dispMajor').innerText = currentStudent.major;
-  document.getElementById('dispName2').innerText = currentStudent.name;
-  document.getElementById('dispCode2').innerText = currentStudent.id;
-}
-
-function saveToLocalStorage() {
-  const data = {};
-  fields.forEach(f => {
-    data[f] = document.getElementById(f).value;
-  });
-  localStorage.setItem('khodafarini_' + currentStudent.id, JSON.stringify(data));
-  showStatus("تغییرات ذخیره شد 💾");
-}
-
-function loadFromLocalStorage() {
-  const saved = localStorage.getItem('khodafarini_' + currentStudent.id);
-  if (saved) {
-    try {
-      const data = JSON.parse(saved);
-      fields.forEach(f => {
-        if (data[f] !== undefined) document.getElementById(f).value = data[f];
+    // بارگذاری لیست دانشجویان
+    window.onload = function() {
+      const sel = document.getElementById('studentSelect');
+      students.forEach(st => {
+        const opt = document.createElement('option');
+        opt.value = st.code;
+        opt.textContent = `${st.code} — ${st.name} (${st.major})`;
+        sel.appendChild(opt);
       });
-    } catch(e) {}
-  } else {
-    fields.forEach(f => document.getElementById(f).value = "");
-  }
-}
 
-function showStatus(text) {
-  const badge = document.getElementById('syncStatus');
-  badge.innerText = text;
-  badge.style.background = "#dcfce7";
-  badge.style.color = "#166534";
-  setTimeout(() => {
-    badge.innerText = "سیستم فعال و آماده";
-    badge.style.background = "#e0f2fe";
-    badge.style.color = "#0369a1";
-  }, 2500);
-}
+      // ذخیره‌سازی خودکار هنگام تایپ
+      fields.forEach(fid => {
+        const el = document.getElementById(fid);
+        if(el) {
+          el.addEventListener('input', () => {
+            if(currentStudent) {
+              saveCurrentStudentData();
+            }
+          });
+        }
+      });
+    };
 
-// گوش دادن به تایپ برای ذخیره خودکار
-window.addEventListener('DOMContentLoaded', () => {
-  applyStudentInfo();
-  loadFromLocalStorage();
-  fields.forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener('input', saveToLocalStorage);
-  });
-});
+    function loadStudent(code) {
+      if(!code) return;
+      currentStudent = students.find(s => s.code === code);
+      if(!currentStudent) return;
 
-// کپی داده‌ها مخصوص تحلیل هوش مصنوعی
-function copyFullReportForAI() {
-  saveToLocalStorage();
-  const report = `
-=== پرونده خودآفرینی و مهندسی مسیر شغلی (دانشکده شهید باهنر شیراز) ===
-نام دانشجو: ${currentStudent.name}
-شماره دانشجویی: ${currentStudent.stdId} | کد: ${currentStudent.id}
-رشته تحصیلی: ${currentStudent.major}
-تاریخ ثبت: ${new Date().toLocaleDateString('fa-IR')}
+      document.getElementById('dispName').innerText = currentStudent.name;
+      document.getElementById('dispCode').innerText = currentStudent.code;
+      document.getElementById('dispMajor').innerText = currentStudent.major;
 
-[۱. کوله‌پشتی دارایی‌های زیسته AEIOU]
-- (A) اقدام و مهارت‌ها: ${document.getElementById('aeiou_a').value || '---'}
-- (E) اکولوژی و زیست‌بوم: ${document.getElementById('aeiou_e').value || '---'}
-- (I) ارتباطات و شبکه: ${document.getElementById('aeiou_i').value || '---'}
-- (O) اشیاء و ابزارها: ${document.getElementById('aeiou_o').value || '---'}
-- (U) علایق و انگیزاننده‌ها: ${document.getElementById('aeiou_u').value || '---'}
+      // خواندن از حافظه محلی
+      const saved = localStorage.getItem('khod_' + code);
+      if(saved) {
+        const data = JSON.parse(saved);
+        fields.forEach(fid => {
+          document.getElementById(fid).value = data[fid] || '';
+        });
+        showStatus('✅ پرونده با موفقیت فراخوانی شد.');
+      } else {
+        fields.forEach(fid => {
+          document.getElementById(fid).value = '';
+        });
+        showStatus('ℹ️ پرونده جدید آماده تکمیل.');
+      }
+    }
 
-[۲. سناریوهای مسیر شغلی]
-* سناریوی الف: ${document.getElementById('scenA_title').value || '---'}
-  دارایی‌ها: ${document.getElementById('scenA_assets').value || '---'} | نمره: ${document.getElementById('scenA_score').value || '-'}
-* سناریوی ب: ${document.getElementById('scenB_title').value || '---'}
-  دارایی‌ها: ${document.getElementById('scenB_assets').value || '---'} | نمره: ${document.getElementById('scenB_score').value || '-'}
-* سناریوی ج: ${document.getElementById('scenC_title').value || '---'}
-  دارایی‌ها: ${document.getElementById('scenC_assets').value || '---'} | نمره: ${document.getElementById('scenC_score').value || '-'}
+    function saveCurrentStudentData() {
+      if(!currentStudent) return;
+      const data = {};
+      fields.forEach(fid => {
+        data[fid] = document.getElementById(fid).value;
+      });
+      localStorage.setItem('khod_' + currentStudent.code, JSON.stringify(data));
+      showStatus('💾 تغییرات در مرورگر ذخیره شد.');
+    }
 
-[۳. شواهد تست مامان و تماس با بازار]
-- شخص مصاحبه‌شده: ${document.getElementById('mom_person').value || '---'}
-- شماره تماس / کانال: ${document.getElementById('mom_contact').value || '---'}
-- سند تعامل: ${document.getElementById('mom_proof').value || '---'}
-- درد واقعی کشف‌شده: ${document.getElementById('mom_pain').value || '---'}
+    function showStatus(txt) {
+      const el = document.getElementById('saveIndicator');
+      el.innerText = txt;
+      setTimeout(() => { el.innerText = ''; }, 3000);
+    }
 
-[۴. بوم خدمت حداقلی MVL]
-- عنوان خدمت: ${document.getElementById('mvl_title').value || '---'}
-- مشتری هدف: ${document.getElementById('mvl_target').value || '---'}
-- ارزش خلق‌شده: ${document.getElementById('mvl_value').value || '---'}
-- قیمت‌گذاری: ${document.getElementById('mvl_price').value || '---'}
-- اقدام ۴۸ ساعته: ${document.getElementById('mvl_action').value || '---'}
-==============================================================
-`.trim();
+    // تولید متن شیک و کپی در حافظه جهت ارسال در بله
+    function copyPortfolioForBale() {
+      if(!currentStudent) {
+        alert('لطفاً ابتدا نام یا کد پرونده خود را از بالای صفحه انتخاب کنید.');
+        return;
+      }
 
-  navigator.clipboard.writeText(report).then(() => {
-    alert("✅ متن کامل پرونده در کلیپ‌بورد کپی شد!\nاکنون می‌توانید این متن را در پیام‌رسان (ایتا/واتساپ) برای استاد ارسال فرمایید.");
-  }).catch(() => {
-    alert("خطا در کپی خودکار؛ لطفاً متن را دستی انتخاب و کپی کنید.");
-  });
-}
+      const text = `📋 تکلیف خودآفرینی و مهندسی مسیر شغلی
+═════════════════════════
+👤 نام دانشجو: ${currentStudent.name}
+🆔 کد پرونده: ${currentStudent.code}
+📚 رشته: ${currentStudent.major}
+🏛 دانشکده: فنی و حرفه‌ای شهید باهنر شیراز
+👨‍🏫 مدرس: استاد مهندس رحیم خورشیدی
+═════════════════════════
 
-// دانلود فایل JSON
-function downloadJSON() {
-  saveToLocalStorage();
-  const exportData = {
-    student: currentStudent,
-    answers: {}
-  };
-  fields.forEach(f => exportData.answers[f] = document.getElementById(f).value);
-  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportData, null, 2));
-  const dlAnchor = document.createElement('a');
-  dlAnchor.setAttribute("href", dataStr);
-  dlAnchor.setAttribute("download", `Khodafarini_${currentStudent.id}_${currentStudent.name}.json`);
-  dlAnchor.click();
-}
-</script>
+۱. ممیزی ۵ سرمایه درونی و بیرونی:
+---------------------------------
+• سرمایه انسانی:
+${document.getElementById('f_human').value || '---'}
+
+• سرمایه روان‌شناختی:
+${document.getElementById('f_psych').value || '---'}
+
+• سرمایه اجتماعی و شبکه‌ای:
+${document.getElementById('f_social').value || '---'}
+
+• سرمایه مالی و ابزاری:
+${document.getElementById('f_financial').value || '---'}
+
+۲. صنف هدف و درد بازار (تحقیق شیراز):
+---------------------------------
+• صنف هدف: ${document.getElementById('f_market').value || '---'}
+
+• گزارش گفتگوهای میدانی:
+${document.getElementById('f_interviews').value || '---'}
+
+• درد واقعی و ملموس بازار:
+${document.getElementById('f_pain').value || '---'}
+
+۳. سناریوی راهکار پیشنهادی (MVP):
+---------------------------------
+• خدمات قابل ارائه:
+${document.getElementById('f_solution').value || '---'}
+
+• مزیت رقابتی در شیراز:
+${document.getElementById('f_advantage').value || '---'}
+
+۴. شواهد میدانی و استناد اصالت:
+---------------------------------
+${document.getElementById('f_evidence').value || '---'}
+═════════════════════════`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        alert('✅ متن کامل پرونده شما با موفقیت کپی شد!\n\nحالا وارد پیام‌رسان «بله» شوید و متن را در پیوی یا گروه استاد پیست (Paste) و ارسال کنید.');
+      }).catch(err => {
+        alert('خطا در کپی خودکار؛ لطفاً دسترسی کلیپ‌بورد را تایید کنید.');
+      });
+    }
+
+    // دانلود بک‌آپ آفلاین
+    function exportDataJSON() {
+      if(!currentStudent) {
+        alert('لطفاً ابتدا پرونده خود را انتخاب کنید.');
+        return;
+      }
+      const data = {
+        student: currentStudent,
+        fields: {}
+      };
+      fields.forEach(fid => {
+        data.fields[fid] = document.getElementById(fid).value;
+      });
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Portfolio_${currentStudent.code}_${currentStudent.name.replace(/\s+/g, '_')}.json`;
+      a.click();
+    }
+  </script>
 </body>
 </html>
