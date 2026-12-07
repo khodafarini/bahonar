@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سامانه دریافت کاربرگ مهندسی مسیر شغلی - دانشکده شهید باهنر</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #eff6ff;
+            --secondary: #0f766e;
+            --accent: #b45309;
+            --border: #334155;
+            --border-light: #94a3b8;
+            --bg-gray: #f8fafc;
+            --text-dark: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        body {
+            background-color: #cbd5e1;
+            color: var(--text-dark);
+            padding-bottom: 40px;
+        }
+
+        /* پنل احراز هویت دانشجو */
+        .auth-bar {
+            background: #ffffff;
+            max-width: 210mm;
+            margin: 20px auto;
+            padding: 20px 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+            border-top: 5px solid var(--primary);
+        }
+
+        .auth-bar h2 {
+            font-size: 16px;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .input-group input {
+            flex: 1;
+            min-width: 240px;
+            padding: 10px 14px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+        }
+
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: #172554;
+        }
+
+        .btn-print {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+            transition: background 0.2s;
+        }
+
+        .btn-print:hover {
+            background: #115e59;
+        }
+
+        .msg-alert {
+            margin-top: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            display: none;
+        }
+
+        /* ساختار صفحات A4 */
+        .a4-page {
+            width: 210mm;
+            min-height: 297mm;
+            height: 297mm;
+            margin: 0 auto 25px auto;
+            background: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            padding: 12mm 14mm;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            page-break-after: always;
+            position: relative;
+        }
+
+        .header {
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            background: #fff;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1.5px solid var(--border-light);
+            padding-bottom: 6px;
+            margin-bottom: 6px;
+        }
+
+        .header-title h1 {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .header-title h2 {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: #475569;
+            margin-top: 2px;
+        }
+
+        .badge-std {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .student-info-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1.1fr 1fr 1fr;
+            gap: 6px;
+            font-size: 10.5px;
+            background: var(--primary-light);
+            padding: 6px 10px;
+            border-radius: 5px;
+            border: 1px solid #bfdbfe;
+        }
+
+        .student-info-grid div span:first-child {
+            font-weight: 700;
+            color: #1e40af;
+        }
+
+        .mission-strip {
+            background: #fffbeb;
+            border: 1.5px dashed var(--accent);
+            border-radius: 6px;
+            padding: 6px 10px;
+            margin-top: 6px;
+            font-size: 10.5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .station-box {
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .station-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f1f5f9;
+            padding: 4px 8px;
+            border-radius: 5px;
+            margin-bottom: 6px;
+            border-right: 4px solid var(--primary);
+        }
+
+        .station-title {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .station-score {
+            font-size: 10px;
+            font-weight: 700;
+            background: white;
+            padding: 1px 6px;
+            border-radius: 4px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 6px;
+        }
+
+        .sub-card {
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            padding: 6px;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sub-card-title {
+            font-size: 10px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 2px;
+        }
+
+        .dotted-line {
+            border-bottom: 1px dotted #94a3b8;
+            height: 19px;
+            width: 100%;
+        }
+
+        .footer {
+            border-top: 1.5px solid var(--border-light);
+            padding-top: 4px;
+            font-size: 9px;
+            color: #64748b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .score-bar {
+            display: flex;
+            gap: 15px;
+            font-weight: 700;
+            font-size: 10px;
+            background: #f8fafc;
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .auth-bar {
+                display: none !important;
+            }
+            .a4-page {
+                box-shadow: none;
+                margin: 0;
+                width: 210mm;
+                height: 297mm;
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- نوار جستجو و احراز هویت دانشجو -->
+    <div class="auth-bar">
+        <h2>سامانه دریافت کاربرگ مهندسی مسیر شغلی (دانشکده شهید باهنر)</h2>
+        <div class="input-group">
+            <input type="text" id="studentInput" placeholder="شماره دانشجویی یا کد پرونده خود را وارد کنید (مثال: STD-01 یا 1231085907020)">
+            <button class="btn-submit" onclick="searchStudent()">دریافت کاربرگ اختصاصی</button>
+            <button class="btn-print" id="btnPrint" onclick="window.print()">چاپ / ذخیره PDF کاربرگ</button>
+        </div>
+        <div id="alertMsg" class="msg-alert"></div>
+    </div>
+
+    <!-- بدنه کاربرگ (صفحه ۱ و ۲) -->
+    <div id="worksheetContainer" style="display: none;">
+        
+        <!-- صفحه اول: ممیزی دارایی و مصاحبه کشف نیاز -->
+        <div class="a4-page">
+            <div>
+                <header class="header">
+                    <div class="header-top">
+                        <div class="header-title">
+                            <h1>کاربرگ جامع مهندسی مسیر شغلی (متد خودآفرینی چابک - مدل فخرآباد)</h1>
+                            <h2>دانشکده فنی و حرفه‌ای شهید باهنر شیراز • مدرس: مهندس رحیم خورشیدی • نیم‌سال اول ۱۴۰۵</h2>
+                        </div>
+                        <div class="badge-std">کد پرونده: <span id="lblCode" style="font-weight: 800; color: #1e3a8a;">STD-00</span></div>
+                    </div>
+                    <div class="student-info-grid">
+                        <div><span>نام دانشجو: </span><span id="lblName">---</span></div>
+                        <div><span>شماره دانشجویی: </span><span id="lblId">---</span></div>
+                        <div><span>رشته: </span><span id="lblMajor">---</span></div>
+                        <div><span>وضعیت درآمدی: </span><span id="lblIncome">---</span></div>
+                    </div>
+                    <div class="mission-strip">
+                        <div><strong>پاشنه آشیل خودکارآمدی: </strong><span id="lblFriction" style="color:#b45309;">---</span></div>
+                        <div><strong>مأموریت میدانی شیراز: </strong><span id="lblMission" style="color:#1e3a8a; font-weight:700;">---</span></div>
+                    </div>
+                </header>
+
+                <!-- ایستگاه ۱ -->
+                <div class="station-box" style="margin-bottom: 8px;">
+                    <div class="station-header">
+                        <span class="station-title">ایستگاه ۱: ممیزی دارایی‌های در دسترس (تکنیک AEIOU / Zero-CAPEX)</span>
+                        <span class="station-score">بارم: ۲ نمره</span>
+                    </div>
+                    <p style="font-size: 9.5px; color: #475569; margin-bottom: 6px;">
+                        قانون آهنین خودآفرینی: بدون دریافت یک ریال وام، تنها با تکیه بر مهارت، زمان، ارتباطات و تجهیزات فعلی خود، دارایی‌هایتان را لیست کنید.
+                    </p>
+                    <div class="grid-2">
+                        <div class="sub-card">
+                            <span class="sub-card-title">فعالیت‌ها و مهارت‌های آماده عرضه (Activities)</span>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                        </div>
+                        <div class="sub-card">
+                            <span class="sub-card-title">محیط‌ها و اصناف در دسترس شیراز (Environments)</span>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                        </div>
+                        <div class="sub-card">
+                            <span class="sub-card-title">شبکه ارتباطات و سرمایه اجتماعی (Interactions)</span>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                        </div>
+                        <div class="sub-card">
+                            <span class="sub-card-title">ابزارها، فایل‌ها و امکانات رایگان (Objects)</span>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ایستگاه ۲ -->
+                <div class="station-box">
+                    <div class="station-header">
+                        <span class="station-title">ایستگاه ۲: آزمون میدانی کشف درد واقعی (تکنیک Mom Test در بازار شیراز)</span>
+                        <span class="station-score">بارم: ۲ نمره</span>
+                    </div>
+                    <p style="font-size: 9.5px; color: #475569; margin-bottom: 6px;">
+                        ممنوعیت فروش! صرفاً با کارفرما یا کاسب مصاحبه کنید تا اصطکاک کاری، اتلاف وقت و ضرر مالی گذشته او را بدون سوگیری ثبت نمایید.
+                    </p>
+                    <div class="grid-2">
+                        <!-- مصاحبه ۱ -->
+                        <div class="sub-card" style="min-height: 200px;">
+                            <span class="sub-card-title">کسب‌وکار ۱: نام و صنف / شخص مصاحبه‌شونده: ........................</span>
+                            <div style="font-size: 9px; color:#64748b; margin-top:2px;">۱. شغل مورد نظر در عمل چه مشکلی با سامانه‌ها/حساب‌ها/فایل‌ها دارد؟</div>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                            <div style="font-size: 9px; color:#64748b; margin-top:4px;">۲. آخرین باری که این مشکل رخ داد کی بود و چقدر هزینه/دردسر ساخت؟</div>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                            <div style="font-size: 9px; color:#64748b; margin-top:4px;">۳. برای حل این مشکل الان چقدر زمان یا پول تلف می‌کنند؟</div>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                        </div>
+                        <!-- مصاحبه ۲ -->
+                        <div class="sub-card" style="min-height: 200px;">
+                            <span class="sub-card-title">کسب‌وکار ۲: نام و صنف / شخص مصاحبه‌شونده: ........................</span>
+                            <div style="font-size: 9px; color:#64748b; margin-top:2px;">۱. شغل مورد نظر در عمل چه مشکلی با سامانه‌ها/حساب‌ها/فایل‌ها دارد؟</div>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                            <div style="font-size: 9px; color:#64748b; margin-top:4px;">۲. آخرین باری که این مشکل رخ داد کی بود و چقدر هزینه/دردسر ساخت؟</div>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                            <div style="font-size: 9px; color:#64748b; margin-top:4px;">۳. برای حل این مشکل الان چقدر زمان یا پول تلف می‌کنند؟</div>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <div>طراحی شده بر اساس متدولوژی خودآفرینی شغلی چابک (ASCENT) • صفحه ۱ از ۲</div>
+                <div>پایش میدانی کسب‌وکارهای بومی شیراز</div>
+            </footer>
+        </div>
+
+        <!-- صفحه دوم: بوم بسته خدمت و تحلیل مواجهه با بازار -->
+        <div class="a4-page">
+            <div>
+                <header class="header" style="margin-bottom: 8px;">
+                    <div class="header-top">
+                        <div class="header-title">
+                            <h1>بوم خدمت کمینه (MVL) و تحلیل بازخورد بازار واقعی</h1>
+                            <h2>ارزیابی شجاعت اقدام، تست پیشنهاد بی‌مقاومت و توافق ایمن کاری</h2>
+                        </div>
+                        <div class="badge-std">پرونده: <span class="lblCodeCopy" style="font-weight: 800; color: #1e3a8a;">STD-00</span></div>
+                    </div>
+                </header>
+
+                <!-- ایستگاه ۳ -->
+                <div class="station-box" style="margin-bottom: 8px;">
+                    <div class="station-header">
+                        <span class="station-title">ایستگاه ۳: طراحی بسته خدمت کمینه و پیشنهاد بدون مقاومت (No-Brainer Offer)</span>
+                        <span class="station-score">بارم: ۲ نمره</span>
+                    </div>
+                    <p style="font-size: 9.5px; color: #475569; margin-bottom: 6px;">
+                        بر اساس دردی که در ایستگاه ۲ شنیدید، یک بسته خدمت شفاف، ملموس و با ریسک صفر برای کارفرما تعریف کنید.
+                    </p>
+                    <div class="grid-2">
+                        <div class="sub-card">
+                            <span class="sub-card-title">عنوان خدمت کمینه (Job-To-Be-Done)</span>
+                            <div style="font-size: 8.5px; color: #64748b;">دقیقاً چه خروجی ملموسی طی ۱ تا ۳ روز تحویل می‌دهید؟</div>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                        </div>
+                        <div class="sub-card">
+                            <span class="sub-card-title">پیشنهاد وسوسه‌انگیز با ریسک صفر (Zero-Risk)</span>
+                            <div style="font-size: 8.5px; color: #64748b;">تست رایگان ۳ روزه، شرط پرداخت در صورت رضایت، یا ضمانت رفع خطا:</div>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                        </div>
+                        <div class="sub-card">
+                            <span class="sub-card-title">قیمت‌گذاری و مدل دریافت دستمزد</span>
+                            <div style="font-size: 8.5px; color: #64748b;">پروژه‌ای، به ازای هر رکورد/فاکتور، یا ماهانه با پیش‌پرداخت؟</div>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                        </div>
+                        <div class="sub-card">
+                            <span class="sub-card-title">بندهای ایمنی قرارداد (عدم تعهد نامحدود)</span>
+                            <div style="font-size: 8.5px; color: #64748b;">چه کارهایی جزو وظیفه شما نیست و تحویل امانت چگونه است؟</div>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ایستگاه ۴ -->
+                <div class="station-box">
+                    <div class="station-header">
+                        <span class="station-title">ایستگاه ۴: تحلیل مواجهه با بازار و یادگیری چابک (پاسخ بازار)</span>
+                        <span class="station-score">بارم: ۲ نمره</span>
+                    </div>
+                    <p style="font-size: 9.5px; color: #475569; margin-bottom: 6px;">
+                        پیشنهاد بالا را به کارفرما عرضه کردید چه شد؟ (پذیرش، رد یا تعدیل؟ یادگیری شما نمره دارد نه لزوماً بله شنیدن!)
+                    </p>
+                    <div class="sub-card" style="margin-bottom: 6px;">
+                        <span class="sub-card-title">شرح واکنش کارفرما و دلیل اصلی پذیرش یا رد پیشنهاد:</span>
+                        <div class="dotted-line"></div>
+                        <div class="dotted-line"></div>
+                        <div class="dotted-line"></div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="sub-card">
+                            <span class="sub-card-title">مهم‌ترین یادگیری از اصطکاک و ترس‌های خودتان:</span>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                        </div>
+                        <div class="sub-card">
+                            <span class="sub-card-title">تصمیم اصلاحی برای گام بعد (Pivot یا تکرار؟):</span>
+                            <div class="dotted-line"></div>
+                            <div class="dotted-line"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بخش امضا و نمره‌گذاری پایانی -->
+            <div>
+                <div style="border: 1.5px solid var(--border); border-radius: 8px; padding: 8px 12px; background: #f8fafc; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;">
+                    <div class="score-bar">
+                        <span>ایستگاه ۱: [  /۲]</span>
+                        <span>ایستگاه ۲: [  /۲]</span>
+                        <span>ایستگاه ۳: [  /۲]</span>
+                        <span>ایستگاه ۴: [  /۲]</span>
+                        <span style="color: #1e3a8a;">نمره کل: [  /۸]</span>
+                    </div>
+                    <div style="font-size: 10px; font-weight: 700; color: #334155;">
+                        امضا و تاریخ ارزیابی مدرس (مهندس خورشیدی): ............................
+                    </div>
+                </div>
+
+                <footer class="footer">
+                    <div>تکمیل دقیق این کاربرگ به منزله گذراندن فاز میدان‌محور واحد خودآفرینی است. • صفحه ۲ از ۲</div>
+                    <div>دانشکده شهید باهنر شیراز</div>
+                </footer>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- اسکریپت جاوااسکریپت و دیتابیس هوشمند ۳۶ دانشجو -->
+    <script>
+        const studentsDb = [
+            { code: "STD-01", name: "مهدی عباسی", id: "1231085907020", major: "مهندسی کامپیوتر", income: "بدون درآمد", friction: "شروع بدون سرمایه نقدی (Zero-CAPEX)", mission: "ممیزی کارپوشه سامانه مودیان صنف بنکداران فخرآباد" },
+            { code: "STD-02", name: "امیرعباس حیات داوودی", id: "1231085907010", major: "مهندسی کامپیوتر", income: "بدون درآمد", friction: "کشف نیاز بازار و مصاحبه میدانی", mission: "مصاحبه درباره چالش فاکتورهای دستی صنف قطعات خودرو" },
+            { code: "STD-03", name: "عرفان خالصی", id: "2130085907009", major: "مهندسی کامپیوتر", income: "درآمد غیرمرتبط", friction: "بسته‌بندی خدمت و تعریف خروجی", mission: "طراحی فرم آنلاین سفارش‌گیری و بایگانی اطلاعات فروشگاه‌ها" },
+            { code: "STD-04", name: "حمیدرضا موصلی زاده", id: "1231085907029", major: "مهندسی کامپیوتر", income: "بدون درآمد", friction: "تنظیم قرارداد ایمن و شفاف‌سازی تعهد", mission: "نگارش توافق‌نامه اصلاح کدینگ انبار برای یک عمده‌فروشی" },
+            { code: "STD-05", name: "علی پرتو", id: "1230085907007", major: "کامپیوتر - هوش مصنوعی", income: "بدون درآمد", friction: "مذاکره و دفاع از ارزش مالی", mission: "ارائه پیشنهاد پشتیبان‌گیری منظم ابری به یک دفتر پیشخوان" },
+            { code: "STD-06", name: "ناصر شاهین", id: "2131085907028", major: "کامپیوتر نرم‌افزار", income: "شاگردی/کارآموزی", friction: "شروع بدون سرمایه نقدی", mission: "تبدیل اکسل دستی یک مغازه به قالب استاندارد حسابداری" },
+            { code: "STD-07", name: "ارشیا مقدسی", id: "1230085907028", major: "مهندسی کامپیوتر", income: "بدون درآمد", friction: "کشف نیاز بازار", mission: "مصاحبه با ۲ صنف خدماتی (آرایشگاه یا تعمیرگاه) در مورد مالیات مشاغل" },
+            { code: "STD-08", name: "رضا محسنی اصل", id: "1230085907025", major: "مهندسی نرم‌افزار", income: "درآمد مستقل", friction: "تیم‌سازی مکمل و واگذاری", mission: "تعریف یک بسته خدمت طراحی سایت/لندینگ مشترک با همکلاسی" },
+            { code: "STD-09", name: "محمدحسین ابراهیمی", id: "1131085907001", major: "مهندسی کامپیوتر", income: "بدون درآمد", friction: "شروع بدون سرمایه نقدی", mission: "بسته‌بندی خدمت تحریر دفاتر قانونی بدون نیاز به دفتر کار" },
+            { code: "STD-10", name: "علیرضا محمدزاده", id: "1231085907026", major: "مهندسی کامپیوتر", income: "بدون درآمد", friction: "مذاکره و قیمت‌گذاری", mission: "شفاف‌سازی هزینه مغایرت‌گیری بانکی ماهانه برای صنف پوشاک" },
+            { code: "STD-11", name: "علیرضا عوض‌آقایی", id: "1231085907501", major: "مهندسی کامپیوتر", income: "بدون درآمد", friction: "کشف نیاز بازار", mission: "بررسی نحوه نوبت‌دهی و بایگانی مشتریان در یک کلینیک پزشکی" },
+            { code: "STD-12", name: "کسری لطفی", id: "2131085907017", major: "کامپیوتر نرم‌افزار", income: "بدون درآمد", friction: "تنظیم قرارداد ایمن", mission: "طراحی بسته ۳ روزه آزمایشی مغایرت‌گیری حساب‌ها با پیش‌پرداخت" },
+            { code: "STD-13", name: "جواد صالح زاده", id: "2131085907019", major: "مهندسی کامپیوتر", income: "شاگردی", friction: "بسته‌بندی خدمت ملموس", mission: "ساخت قالب آماده اکسل انبارداری و آموزش ۱ ساعته به کارفرما" },
+            { code: "STD-14", name: "محمد امین عباسی", id: "4211085373014", major: "حسابداری", income: "بدون درآمد", friction: "شروع بدون سرمایه نقدی", mission: "تفکیک حساب شخصی از تجاری برای سوپرمارکت‌های محلی" },
+            { code: "STD-15", name: "بنیامین بیگی", id: "41137308534", major: "حسابداری", income: "درآمد مستقل", friction: "مذاکره و دفاع مالی", mission: "افزایش نرخ خدمات بسته‌بندی اسناد مالیاتی پایان فصل" },
+            { code: "STD-16", name: "امیر محمد میرزایی", id: "4111085373018", major: "حسابداری", income: "بدون درآمد", friction: "شروع بدون سرمایه نقدی", mission: "سیستم‌سازی فایل‌ها و پشتیبان‌گیری خودکار بدون خرید سرور" },
+            { code: "STD-17", name: "علی اصغر راستی", id: "4111085373031", major: "حسابداری", income: "بدون درآمد", friction: "کشف نیاز بازار", mission: "پرس‌وجو از صنف آهن‌آلات درباره مشکلات صورتحساب الکترونیکی" },
+            { code: "STD-18", name: "حسین شریفی", id: "411085373024", major: "حسابداری", income: "بدون درآمد", friction: "بسته‌بندی خدمت کمینه (MVL)", mission: "طراحی کاربرگ محاسبه بهای تمام‌شده برای کارگاه‌های کوچک شیراز" },
+            { code: "STD-19", name: "محمدجواد فیروزپور", id: "4111085373030", major: "حسابداری", income: "درآمد غیرمرتبط", friction: "تنظیم قرارداد ایمن", mission: "توافق‌نامه نگهداری و عیب‌یابی شبکه محلی بدون تعهد نامحدود" },
+            { code: "STD-20", name: "رامین زارعی", id: "4111085373039", major: "حسابداری", income: "بدون درآمد", friction: "شروع بدون سرمایه نقدی", mission: "استقرار سیستم کنترل موجودی کالا فقط با ابزار اکسل" },
+            { code: "STD-21", name: "محمد عبادت", id: "4210085373014", major: "حسابداری", income: "بدون درآمد", friction: "کشف نیاز بازار", mission: "گفت‌وگو با صنف مصالح ساختمانی درباره مطالبات معوق" },
+            { code: "STD-22", name: "ایلیا شعبان فرد", id: "4111085373032", major: "حسابداری", income: "بدون درآمد", friction: "مذاکره و پرزنت ارزش", mission: "ارائه نمونه کار رایگان ۳ روزه ساماندهی دیتابیس مشتریان" },
+            { code: "STD-23", name: "محمد مهدی کارگر", id: "4111085373033", major: "حسابداری", income: "بدون درآمد", friction: "شروع بدون سرمایه نقدی", mission: "خدمات بایگانی اسناد کاغذی به تفکیک پروژه برای مهندسین" },
+            { code: "STD-24", name: "سید حسین نسیمی", id: "4111085373020", major: "حسابداری", income: "کارآموزی", friction: "تنظیم قرارداد ایمن", mission: "قرارداد خدمت ارسال ماهانه لیست بیمه و مالیات حقوق" },
+            { code: "STD-25", name: "هومن یزدانجو", id: "4110085373004", major: "حسابداری", income: "درآمد مستقل", friction: "تیم‌سازی مکمل", mission: "ادغام مهارت کدنویسی با حسابداری جهت اتوماسیون فاکتور" },
+            { code: "STD-26", name: "امیر محمد علیزاده", id: "4210085373011", major: "حسابداری", income: "بدون درآمد", friction: "کشف نیاز بازار", mission: "مصاحبه پیرامون دردسرهای جرایم تاخیر مالیاتی در صنف طلا" },
+            { code: "STD-27", name: "عادل احراری", id: "4111085373040", major: "حسابداری", income: "بدون درآمد", friction: "بسته‌بندی خدمت", mission: "طراحی بسته اصلاح ساختار انبار برای داروخانه‌ها یا پخش" },
+            { code: "STD-28", name: "علی صادق نژادیان", id: "4111085373019", major: "کاردانی حسابداری", income: "بدون درآمد", friction: "شروع بدون سرمایه نقدی", mission: "راه‌اندازی منوی آنلاین QR و کاتالوگ دیجیتال بدون هاست اختصاصی" },
+            { code: "STD-29", name: "مهدی اسماعیلی", id: "4111085373029", major: "حسابداری", income: "بدون درآمد", friction: "مذاکره و جسارت در بازار", mission: "ارائه پیش‌فاکتور رسمی مغایرت‌گیری به ۲ فروشگاه زنجیره‌ای" },
+            { code: "STD-30", name: "رحیم خورشیدی", id: "7912112", major: "حسابداری (تستی)", income: "بدون درآمد", friction: "کشف نیاز بازار", mission: "بررسی خطاهای متداول در اظهارنامه‌های ارزش افزوده فصلی" },
+            { code: "STD-31", name: "ابوالفضل عباسی", id: "4210085373013", major: "حسابداری", income: "بدون درآمد", friction: "بسته‌بندی خدمت", mission: "بسته پشتیبانی فنی ویندوز و سیستم‌های اداری دفاتر حقوقی" },
+            { code: "STD-32", name: "امین صالحی", id: "4111085373026", major: "حسابداری", income: "بدون درآمد", friction: "شروع بدون سرمایه نقدی", mission: "خدمت بستن حساب‌های سال گذشته بدون نیاز به نرم‌افزار گران‌قیمت" },
+            { code: "STD-33", name: "محمد حسین عسکرنژاد فراغه", id: "4210085373008", major: "حسابداری", income: "بدون درآمد", friction: "کشف نیاز بازار", mission: "تحقیق میدانی پیرامون امنیت اطلاعات و دزدی فایل در دفاتر" },
+            { code: "STD-34", name: "امیرمحمد کمالی", id: "4110085373502", major: "حسابداری", income: "بدون درآمد", friction: "تنظیم قرارداد ایمن", mission: "نوشتن شرایط فسخ و تحویل امانت در خدمات مالی نیمه‌وقت" },
+            { code: "STD-35", name: "مهرزاد قشقایی", id: "7912112-2", major: "برق (تستی)", income: "بدون درآمد", friction: "مذاکره و قیمت‌گذاری", mission: "پیشنهاد رفع عدم تطابق گزارشات فصلی موضوع ماده ۱۶۹" },
+            { code: "STD-36", name: "رهی قشقایی", id: "7912112-3", major: "برق/کنترل (تستی)", income: "بدون درآمد", friction: "بسته‌بندی خدمت اهرمی", mission: "خدمت بازرسی دوره‌ای تابلوهای برق کارگاه‌های کوچک شهرک صنعتی" }
+        ];
+
+        function searchStudent() {
+            const query = document.getElementById("studentInput").value.trim().toLowerCase();
+            const alertBox = document.getElementById("alertMsg");
+            const container = document.getElementById("worksheetContainer");
+            const printBtn = document.getElementById("btnPrint");
+
+            if (!query) {
+                alertBox.style.display = "block";
+                alertBox.style.color = "#dc2626";
+                alertBox.innerText = "لطفاً شماره دانشجویی یا کد پرونده خود را وارد کنید.";
+                return;
+            }
+
+            // جستجو بر اساس کد دانشجویی یا کد STD
+            const found = studentsDb.find(s => 
+                s.code.toLowerCase() === query || 
+                s.id.toLowerCase() === query || 
+                s.name.includes(query)
+            );
+
+            if (found) {
+                alertBox.style.display = "block";
+                alertBox.style.color = "#16a34a";
+                alertBox.innerText = `کاربرگ اختصاصی ${found.name} (${found.code}) آماده شد. می‌توانید از دکمه چاپ استفاده کنید.`;
+
+                // جایگذاری در کاربرگ
+                document.getElementById("lblCode").innerText = found.code;
+                document.querySelectorAll(".lblCodeCopy").forEach(el => el.innerText = found.code);
+                document.getElementById("lblName").innerText = found.name;
+                document.getElementById("lblId").innerText = found.id;
+                document.getElementById("lblMajor").innerText = found.major;
+                document.getElementById("lblIncome").innerText = found.income;
+                document.getElementById("lblFriction").innerText = found.friction;
+                document.getElementById("lblMission").innerText = found.mission;
+
+                container.style.display = "block";
+                printBtn.style.display = "inline-block";
+                
+                // اسکرول نرم به سمت کاربرگ
+                container.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                alertBox.style.display = "block";
+                alertBox.style.color = "#dc2626";
+                alertBox.innerText = "مشخصات وارد شده در لیست دانشجویان یافت نشد. لطفاً کد را با جدول مطابقت دهید.";
+                container.style.display = "none";
+                printBtn.style.display = "none";
+            }
+        }
+
+        // پشتیبانی از کلید اینتر در کادر جستجو
+        document.getElementById("studentInput").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") {
+                searchStudent();
+            }
+        });
+    </script>
+</body>
+</html>
