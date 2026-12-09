@@ -1,471 +1,467 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>سامانه مهندسی مسیر شغلی و خودآفرینی | دانشکده فنی شهید باهنر شیراز</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap');
-    :root {
-      --primary: #1e3a8a;
-      --primary-light: #3b82f6;
-      --secondary: #0d9488;
-      --accent: #d97706;
-      --accent-soft: #fef3c7;
-      --danger: #b91c1c;
-      --success: #15803d;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --border: #cbd5e1;
-      --radius: 12px;
-      --shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
-    body { background-color: var(--bg); color: var(--text); line-height: 1.7; padding-bottom: 90px; }
-    .header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: white; padding: 30px 20px; text-align: center; border-bottom: 4px solid var(--secondary);
-    }
-    .header h1 { font-size: 1.6rem; margin-bottom: 8px; font-weight: 800; }
-    .header p { font-size: 0.95rem; opacity: 0.9; }
-    .header .meta { display: flex; justify-content: center; gap: 15px; margin-top: 12px; font-size: 0.85rem; flex-wrap: wrap; }
-    .header .badge { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 20px; }
-    .container { max-width: 960px; margin: 25px auto; padding: 0 16px; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سامانه میدانی خودآفرینی و کشف ارزش | دانشگاه شهید باهنر شیراز</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --secondary: #0d9488;
+            --accent: #b45309;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
+        body { background-color: var(--bg); color: var(--text-main); line-height: 1.7; padding: 20px 12px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        
+        .header-card {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: white;
+            padding: 28px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        .header-card h1 { font-size: 1.5rem; margin-bottom: 8px; font-weight: 800; }
+        .header-card p { font-size: 0.95rem; opacity: 0.9; }
 
-    .login-box {
-      background: var(--card-bg); border: 2px dashed var(--primary-light);
-      border-radius: var(--radius); padding: 25px; margin-bottom: 25px;
-      box-shadow: var(--shadow); text-align: center;
-    }
-    .login-box select {
-      font-size: 1.05rem; padding: 12px 18px; border-radius: 8px;
-      border: 1px solid var(--border); outline: none; width: 100%; max-width: 450px;
-      margin-top: 10px; background: #fff; cursor: pointer; font-weight: 600;
-    }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+        }
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+        }
 
-    .notice-card {
-      background: #eff6ff; border-right: 5px solid var(--primary-light);
-      padding: 16px; border-radius: 8px; margin-bottom: 25px; font-size: 0.92rem;
-    }
-    .warning-box {
-      background: var(--accent-soft); border-right: 5px solid var(--accent);
-      padding: 16px; border-radius: 8px; margin-bottom: 25px; font-size: 0.92rem;
-    }
-    .warning-box strong { color: #92400e; display: block; margin-bottom: 5px; }
+        .auth-box {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .auth-box input {
+            flex: 1;
+            min-width: 240px;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+        .auth-box input:focus { border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+        .btn-check {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-check:hover { background: #1d4ed8; }
 
-    .section-card {
-      background: var(--card-bg); border-radius: var(--radius);
-      padding: 24px; margin-bottom: 25px; box-shadow: var(--shadow);
-      border: 1px solid #e2e8f0;
-    }
-    .section-title {
-      font-size: 1.25rem; font-weight: 800; color: var(--primary);
-      margin-bottom: 15px; display: flex; align-items: center; gap: 8px;
-      border-bottom: 2px solid #e2e8f0; padding-bottom: 8px;
-    }
+        /* جعبه آینه شناختی */
+        .mirror-container {
+            display: none;
+            margin-top: 20px;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .mirror-card {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        .mirror-greeting {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #166534;
+            margin-bottom: 12px;
+        }
+        .trait-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 12px;
+        }
+        @media (max-width: 640px) { .trait-grid { grid-template-columns: 1fr; } }
+        
+        .trait-box {
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+        }
+        .strength-box { background: #dcfce7; border-right: 4px solid #16a34a; }
+        .growth-box { background: #fff7ed; border-right: 4px solid #ea580c; }
+        .trait-box strong { display: block; margin-bottom: 4px; font-size: 0.98rem; }
 
-    .info-table {
-      width: 100%; border-collapse: collapse; margin-bottom: 15px; font-size: 0.95rem;
-    }
-    .info-table td {
-      padding: 10px 14px; border: 1px solid var(--border);
-    }
-    .info-table td.label {
-      background: #f1f5f9; font-weight: 700; width: 22%; color: #334155;
-    }
-    .info-table td.val { background: #fff; }
+        .mission-banner {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 1px solid #fde68a;
+            border-radius: var(--radius);
+            padding: 18px;
+            margin-top: 14px;
+        }
+        .mission-banner h4 { color: #92400e; font-size: 1rem; margin-bottom: 6px; }
 
-    .q-item { margin-bottom: 20px; }
-    .q-item label { display: block; font-weight: 700; margin-bottom: 8px; font-size: 0.95rem; color: #1e293b; }
-    .q-item .hint { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px; display: block; }
-    .q-item textarea, .q-item input[type="text"] {
-      width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border);
-      font-size: 0.95rem; font-family: inherit; line-height: 1.6; transition: border-color 0.2s;
-    }
-    .q-item textarea:focus, .q-item input[type="text"]:focus {
-      outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
-    }
-    .q-item textarea { min-height: 85px; resize: vertical; }
+        /* فرم‌ها و سوالات */
+        .field-group { margin-bottom: 18px; }
+        .field-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+        .field-group .helper {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: block;
+        }
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border 0.2s;
+            resize: vertical;
+        }
+        textarea:focus, input[type="text"]:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+        }
 
-    .matrix-tbl {
-      width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem;
-    }
-    .matrix-tbl th, .matrix-tbl td {
-      border: 1px solid var(--border); padding: 10px; text-align: center;
-    }
-    .matrix-tbl th { background: #f8fafc; font-weight: 700; color: #334155; }
-    .matrix-tbl input {
-      width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit;
-    }
+        .upload-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
 
-    .bottom-bar {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
-      border-top: 1px solid #cbd5e1; padding: 12px 20px;
-      display: flex; justify-content: center; gap: 12px; z-index: 999; flex-wrap: wrap;
-    }
-    .btn {
-      padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 0.9rem;
-      cursor: pointer; border: none; transition: transform 0.1s, opacity 0.2s; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn-bale { background: #00875a; color: white; }
-    .btn-bale:hover { background: #006644; }
-    .btn-primary { background: var(--primary); color: white; }
-    .btn-secondary { background: #475569; color: white; }
-    .btn-backup { background: #0284c7; color: white; }
-    .btn-print { background: #64748b; color: white; }
-
-    .auto-save-status {
-      display: inline-block; font-size: 0.8rem; color: var(--success);
-      margin-top: 8px; font-weight: 600;
-    }
-
-    @media print {
-      body { padding-bottom: 0; background: #fff; }
-      .header, .login-box, .notice-card, .warning-box, .bottom-bar { display: none !important; }
-      .section-card { box-shadow: none !important; border: 1px solid #000 !important; margin-bottom: 15px; page-break-inside: avoid; }
-    }
-  </style>
+        .btn-copy {
+            background: #15803d;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(21,128,61,0.25);
+            transition: all 0.2s;
+        }
+        .btn-copy:hover { background: #166534; transform: translateY(-1px); }
+        
+        .privacy-notice {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 14px;
+            line-height: 1.6;
+        }
+    </style>
 </head>
 <body>
 
-  <header class="header">
-    <h1>سامانه مهندسی مسیر شغلی و خودآفرینی</h1>
-    <p>دانشکده فنی و حرفه‌ای شهید باهنر شیراز — نیمسال اول ۱۴۰۴-۱۴۰۵</p>
-    <div class="meta">
-      <span class="badge">مدرس: استاد مهندس رحیم خورشیدی</span>
-      <span class="badge">روش‌شناسی: متد خودآفرینی و رویکرد لین‌استارتاپ</span>
-      <span class="badge">کاربرگ شماره ۱: ممیزی سرمایه و کاوش میدانی</span>
-    </div>
-  </header>
+<div class="container">
 
-  <div class="container">
-
-    <div class="login-box">
-      <label for="studentSelect" style="font-weight: 700; color: #1e3a8a; font-size: 1.1rem; display: block;">
-        👈 مرحله اول: پرونده خود را انتخاب کنید
-      </label>
-      <select id="studentSelect" onchange="loadStudent(this.value)">
-        <option value="">-- برای بارگذاری پرونده، نام یا کد خود را انتخاب کنید --</option>
-      </select>
-      <div id="saveIndicator" class="auto-save-status"></div>
+    <!-- سربرگ دانشگاهی -->
+    <div class="header-card">
+        <h1>دانشکده فنی و حرفه‌ای شهید باهنر شیراز</h1>
+        <p>کارگاه میدانی کشف ارزش و خودآفرینی | مدرس: رحیم خورشیدی علی‌کردی</p>
     </div>
 
-    <div class="notice-card">
-      <strong>دانشجوی گرامی؛</strong> پاسخ‌های شما با تایپ کردن به‌صورت <u>خودکار در مرورگر دستگاه ذخیره می‌شود</u>. 
-      پس از تکمیل اطلاعات، با فشردن دکمه سبز رنگ پایین صفحه، پرونده خود را کپی کرده و در <strong>پیام‌رسان بله</strong> برای استاد ارسال نمایید.
+    <!-- گام اول: احراز هویت و استخراج هوشمند پروفایل -->
+    <div class="card">
+        <div class="card-title">🔐 گام اول: ورود شماره دانشجویی</div>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 14px;">
+            شماره دانشجویی خود را وارد کنید تا کارنامه تشخیصی و مأموریت اختصاصی شما فراخوانی شود.
+        </p>
+        <div class="auth-box">
+            <input type="text" id="studentId" placeholder="مثال: 4031234567" maxlength="15">
+            <button class="btn-check" onclick="analyzeStudent()">تحلیل کارنامه و بارگذاری مأموریت</button>
+        </div>
+
+        <!-- آینه شناختی (پویا) -->
+        <div id="mirrorArea" class="mirror-container">
+            <div class="mirror-card">
+                <div class="mirror-greeting" id="mirrorGreeting">دانشجوی گرامی؛ خرسندیم از هم‌قدمی با شما</div>
+                <p style="font-size: 0.92rem; color: #374151;">
+                    بر اساس تحلیل پرسشنامه خودارزیابی ابتدای ترم، نقشه شناختی شما برای این مأموریت میدانی مشخص شد:
+                </p>
+                <div class="trait-grid">
+                    <div class="trait-box strength-box">
+                        <strong style="color: #15803d;">🌟 سپر و اهرم برتر شما:</strong>
+                        <span id="strengthText">در حال بارگذاری...</span>
+                    </div>
+                    <div class="trait-box growth-box">
+                        <strong style="color: #c2410c;">🎯 پاشنه آشیل و نقطه رشد شما:</strong>
+                        <span id="growthText">در حال بارگذاری...</span>
+                    </div>
+                </div>
+                <div class="mission-banner">
+                    <h4>⚔️ فرمان مأموریت تحولی شما در بازار:</h4>
+                    <p id="missionText" style="font-size: 0.92rem; color: #78350f;"></p>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div class="warning-box">
-      <strong>⚠️ اخطار اصالت میدانی و ممنوعیت انشانویسی:</strong>
-      تحقیقات این کاربرگ بر مبنای <strong>واقعیت صنف و بازار شیراز</strong> است. استفاده از پاسخ‌های کلیشه‌ای و ساختگی هوش مصنوعی منجر به رد پرونده خواهد شد. ثبت دقیق نام صنف، استناد و شواهد گفتگوها الزامی است.
+    <!-- گام دوم: رصد میدانی با ماتریس AEIOU -->
+    <div class="card">
+        <div class="card-title">🔍 گام دوم: ماتریس رصد میدانی (AEIOU)</div>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">
+            وارد راسته کسب‌وکار منتخب خود در شیراز (مانند دروازه اصفهان، ملاصدرا، قاآنی، دهپیاله، شهرک صنعتی و...) شوید و با دقت مشاهده کنید:
+        </p>
+
+        <div class="field-group">
+            <label>A - فعالیت‌ها (Activities):</label>
+            <span class="helper">کارفرما یا نیروهایش در طول روز چه فرآیندهای تکراری، وقت‌گیر یا آشفته‌ای را به دوش می‌کشند؟</span>
+            <textarea id="aeiou_a" rows="3" placeholder="مثال: مغازه‌دار روزانه ۲ ساعت درگیر چک کردن دستی حواله‌ها و ثبت در دفتر کاغذی است..."></textarea>
+        </div>
+
+        <div class="field-group">
+            <label>E - محیط (Environments):</label>
+            <span class="helper">فضا و اتمسفر راسته یا مغازه چگونه است؟ ترافیک کاری، میزان رفت‌وآمد مشتری و نظم محیط چطور ارزیابی می‌شود؟</span>
+            <textarea id="aeiou_e" rows="2" placeholder="محیط شلوغ، فاقد چیدمان اداری منظم، سر و صدای زیاد و حواس‌پرتی مداوم..."></textarea>
+        </div>
+
+        <div class="field-group">
+            <label>I - تعاملات (Interactions):</label>
+            <span class="helper">اصطکاک‌ها در ارتباط با مشتریان، شاگردان، تأمین‌کنندگان یا سامانه‌های اداری در کجاست؟</span>
+            <textarea id="aeiou_i" rows="2" placeholder="نارضایتی مشتریان از تأخیر در فاکتور، یا سردرگمی صاحب مغازه در ارتباط با سامانه مودیان..."></textarea>
+        </div>
+
+        <div class="field-group">
+            <label>O - اشیاء و ابزارها (Objects):</label>
+            <span class="helper">از چه تجهیزات، نرم‌افزارها، ابزارهای دستی یا فرم‌هایی استفاده می‌کنند؟ چه چیزی مستهلک یا کمبود است؟</span>
+            <textarea id="aeiou_o" rows="2" placeholder="سیستم کامپیوتر قدیمی بدون پشتیبان‌گیری منظم، استفاده از سررسید کاغذی سال قبل..."></textarea>
+        </div>
+
+        <div class="field-group">
+            <label>U - کاربران (Users):</label>
+            <span class="helper">ویژگی‌های رفتاری و دغدغه شخص صاحب کسب‌وکار چیست؟ (نگرانی از جریمه، خستگی فیزیکی، ترس از کمبود فروش و...)</span>
+            <textarea id="aeiou_u" rows="2" placeholder="بسیار نگران مالیات و اشتباه در ثبت فاکتورها، اما زمان کافی برای یادگیری ندارد..."></textarea>
+        </div>
     </div>
 
-    <form id="portfolioForm">
+    <!-- گام سوم: مصاحبه کشف نیاز بدون تعارف -->
+    <div class="card">
+        <div class="card-title">🗣️ گام سوم: راستی‌آزمایی رفتاری دغدغه مشتری (مصاحبه کشف نیاز)</div>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">
+            بدون اینکه سعی کنید سریع چیزی بفروشید، پای صحبت‌های صاحب کسب‌وکار بنشینید و حقیقت رفتاری گذشته او را بشنوید:
+        </p>
 
-      <!-- مشخصات پرونده -->
-      <section class="section-card">
-        <h2 class="section-title">📌 مشخصات پرونده هویتی</h2>
-        <table class="info-table">
-          <tr>
-            <td class="label">نام و نام خانوادگی</td>
-            <td class="val" id="dispName">-</td>
-            <td class="label">کد پرونده کلاس</td>
-            <td class="val" id="dispCode">-</td>
-          </tr>
-          <tr>
-            <td class="label">رشته تحصیلی</td>
-            <td class="val" id="dispMajor">-</td>
-            <td class="label">دانشکده</td>
-            <td class="val">فنی و حرفه‌ای شهید باهنر شیراز</td>
-          </tr>
-        </table>
-      </section>
+        <div class="field-group">
+            <label>۱. صنف، راسته و نام کسب‌وکار مورد بررسی:</label>
+            <input type="text" id="biz_info" placeholder="مثال: فروشگاه لوازم یدکی خودرو - راسته دروازه کازرون">
+        </div>
 
-      <!-- بخش اول: ممیزی ۵ سرمایه -->
-      <section class="section-card">
-        <h2 class="section-title">۱. ممیزی سرمایه‌های درونی و بیرونی (جعبه‌ابزار شما)</h2>
+        <div class="field-group">
+            <label>۲. سخت‌ترین گره یا دردی که کارفرما در هفته گذشته تجربه کرده چیست؟</label>
+            <span class="helper">سوال بپرسید: «در هفته گذشته بدترین اتفاق کاری که وقت یا پول شما را تلف کرد چه بود؟»</span>
+            <textarea id="interview_pain" rows="3" placeholder="توضیحات دقیق به نقل از زبان خود صاحب کسب‌وکار..."></textarea>
+        </div>
+
+        <div class="field-group">
+            <label>۳. تاکنون چه راه‌حل‌هایی را امتحان کرده و چقدر برای آن هزینه پرداخته است؟</label>
+            <span class="helper">اگر قبلاً برای حل آن تلاشی نکرده، یعنی این درد اولویت واقعی او نیست!</span>
+            <textarea id="interview_solution" rows="2" placeholder="یک ماه پیش یک کارآموز آوردند اما به دلیل عدم تسلط کار را رها کرد..."></textarea>
+        </div>
+
+        <div class="field-group">
+            <label>۴. پیشنهاد خدمت سریع و کم‌ریسک شما (Actionable Offer):</label>
+            <span class="helper">با تکیه بر «اهرم قدرت» خود، چه راه‌حل مشخص، محدود و سریعی می‌توانید به او پیشنهاد دهید؟</span>
+            <textarea id="proposed_offer" rows="3" placeholder="من می‌توانم در ۳ روز، کارپوشه سامانه مودیان شما را کاملاً شفاف کنم و فاکتورهای معوق را ثبت نمایم..."></textarea>
+        </div>
+    </div>
+
+    <!-- گام چهارم: مستندسازی و تولید گزارش تحویل -->
+    <div class="card">
+        <div class="card-title">📤 گام چهارم: تحویل نهایی و ارسال گزارش</div>
         
-        <div class="q-item">
-          <label>سرمایه انسانی (تخصص‌ها، مهارت‌های سخت‌افزاری و نرم‌افزاری، علایق شغلی):</label>
-          <span class="hint">چه کارهایی بلدید که نیاز به آموزش مجدد ندارید؟ در چه حوزه‌ای دست به آچارید؟</span>
-          <textarea id="f_human" placeholder="مثال: مسلط به پایتون مقدماتی، کار با ابزار شبکه، علاقه‌مند به هوشمندسازی ساختمان..."></textarea>
+        <div class="upload-badge">📷 یادآوری الزامی مستندات تصویری</div>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 14px;">
+            ۳ تصویر مستند را روی تلفن همراه خود آماده نگه دارید:<br>
+            ۱) نمای بیرونی یا تابلوی کسب‌وکار | ۲) فرآیند/ابزار کار مشاهده‌شده | ۳) تصویر حضور میدانی خودتان.<br>
+            *(از چهره کارفرما یا اطلاعات محرمانه مالی تصویربرداری نکنید).*
+        </p>
+
+        <button class="btn-copy" onclick="generateAndCopyReport()">📋 کپی متن کامل گزارش برای ارسال در بله</button>
+
+        <div class="privacy-notice">
+            🔒 <strong>حفظ حریم خصوصی:</strong> هیچ‌یک از اطلاعات شما یا کسب‌وکار در هیچ سروری ذخیره نمی‌شود. با کلیک بر روی دکمه بالا، گزارش استاندارد در حافظه گوشی شما کپی می‌شود. کافیست وارد پیام‌رسان <strong>«بله»</strong> شوید، متن را Paste کنید و ۳ عکس مستند را پیوست نموده و مستقیماً برای استاد ارسال نمایید.
         </div>
+    </div>
 
-        <div class="q-item">
-          <label>سرمایه روان‌شناختی (تاب‌آوری، امید، خودکارآمدی و حل مسئله):</label>
-          <span class="hint">در شرایط ابهام و شکست کاری چقدر طاقت می‌آورید؟ تجربه حل یک بحران شخصی یا فنی.</span>
-          <textarea id="f_psych" placeholder="مثال: در پروژه‌های فشرده روحیه بالایی دارم؛ تجربه یک کار تیمی دانشجویی سخت..."></textarea>
-        </div>
+</div>
 
-        <div class="q-item">
-          <label>سرمایه اجتماعی و شبکه‌ای (آشنایان، اقوام صنف‌دار، روابط با بازار):</label>
-          <span class="hint">کدام اقوام، دوستان یا اساتید می‌توانند پل ارتباط شما با صنف یا کارفرمایان شیراز باشند؟</span>
-          <textarea id="f_social" placeholder="مثال: دایی من در صنف قطعات برق خیابان قاآنی مغازه دارد؛ دوستم در پاساژ ملاصدرا خدمات کامپیوتر دارد..."></textarea>
-        </div>
-
-        <div class="q-item">
-          <label>سرمایه مالی و زیرساختی (امکانات، لپ‌تاپ، موتور، فضای کار شخصی):</label>
-          <span class="hint">چه ابزارهایی هم‌اکنون در دسترستان است؟</span>
-          <textarea id="f_financial" placeholder="مثال: لپ‌تاپ Core i5، وسیله نقلیه برای تردد شهری، امکان استفاده از کارگاه دانشکده..."></textarea>
-        </div>
-      </section>
-
-      <!-- بخش دوم: کاوش صنف و مسئله واقعی -->
-      <section class="section-card">
-        <h2 class="section-title">۲. کاوش میدانی، صنف هدف و درد واقعی بازار (در شیراز)</h2>
-
-        <div class="q-item">
-          <label>عنوان دقیق صنف یا کسب‌وکار هدف میدانی:</label>
-          <input type="text" id="f_market" placeholder="مثال: دفاتر حسابداری خیابان مشیر فاطمی / کارگاه‌های تابلوبرق شهرک صنعتی / فروشگاه‌های کامپیوتر ملاصدرا">
-        </div>
-
-        <div class="q-item">
-          <label>گزارش ۳ گفتگو و پرس‌وجوی میدانی واقعی با شاغلین صنف:</label>
-          <span class="hint">نام صنف، مکان، شخص گفتگو شونده و درد اصلی بیان‌شده توسط ایشان (بدون نظریه‌پردازی ذهنی):</span>
-          <textarea id="f_interviews" rows="5" placeholder="۱- مراجعه به فروشگاه برق... طرف صحبت: آقای ...؛ گلایه داشتند که نصاب باوجدان کابل‌کشی کم است.
-۲- گفتگو با مدیر شرکت حسابداری... گلایه از عدم آشنایی فارغ‌التحصیلان با سامانه مودیان.
-۳-..."></textarea>
-        </div>
-
-        <div class="q-item">
-          <label>درد پنهان و واقعی که حاضرند برای حل آن پول بپردازند (Problem):</label>
-          <textarea id="f_pain" placeholder="توضیح دهید بازار دقیقاً از چه چیزی می‌نالد و کجای کارش می‌لنگد؟"></textarea>
-        </div>
-      </section>
-
-      <!-- بخش سوم: سناریوی راهکار پیشنهادی -->
-      <section class="section-card">
-        <h2 class="section-title">۳. سناریوسازی راهکار حداقلی (پذیرش ارزش پیشنهادی)</h2>
-
-        <div class="q-item">
-          <label>ایده یا پیشنهاد خدمات شما برای پاسخ به این نیاز (MVP Service):</label>
-          <span class="hint">ساده‌ترین و سریع‌ترین خدمتی که با تخصص خودتان می‌توانید طی ۳ هفته آینده ارائه دهید چیست؟</span>
-          <textarea id="f_solution" placeholder="مثال: ارائه چک‌لیست عیب‌یابی شبکه مغازه‌ها و پشتیبانی هفته‌ای یکبار با قیمت مناسب..."></textarea>
-        </div>
-
-        <div class="q-item">
-          <label>چرا این پیشنهاد روی زمین نمی‌ماند؟ (مزیت میدانی شما):</label>
-          <textarea id="f_advantage" placeholder="به دلیل ارتباط خانوادگی در این صنف، شناخت دقیق قطعات و قیمت رقابتی‌تر..."></textarea>
-        </div>
-      </section>
-
-      <!-- بخش چهارم: مستندسازی شواهد عینی -->
-      <section class="section-card">
-        <h2 class="section-title">۴. مستندسازی شواهد میدانی جهت تایید اصالت</h2>
-        <div class="q-item">
-          <label>شواهد ارتباط واقعی شما (شماره تماس پوشیده‌شده یا نام و آدرس مغازه/شرکت طرف گفتگو):</label>
-          <span class="hint">برای اثبات حضور میدانی، اطلاعات تماس نیمه‌پوشیده یا مشخصات فاکتور/محل را قید کنید:</span>
-          <textarea id="f_evidence" placeholder="مثال: شرکت داده‌پردازان واقع در خیابان ملاصدرا - شماره تماس مدیریت: 0917***4321"></textarea>
-        </div>
-      </section>
-
-    </form>
-  </div>
-
-  <!-- نوار ابزار پایین صفحه -->
-  <div class="bottom-bar">
-    <button type="button" class="btn btn-bale" onclick="copyPortfolioForBale()">
-      📋 کپی پرونده (جهت ارسال به استاد در بله)
-    </button>
-    <button type="button" class="btn btn-backup" onclick="exportDataJSON()">
-      💾 دانلود نسخه پشتیبان (جهت آرشیو شخصی)
-    </button>
-    <button type="button" class="btn btn-print" onclick="window.print()">
-      🖨️ چاپ / ذخیره PDF
-    </button>
-  </div>
-
-  <script>
-    // پایگاه ۳۶ دانشجوی دانشکده شهید باهنر شیراز
-    const students = [
-      { code: "STD-01", name: "محمدمهدی احمدی", major: "مهندسی کامپیوتر (نرم‌افزار)" },
-      { code: "STD-02", name: "علیرضا اسکندری", major: "مهندسی کامپیوتر (نرم‌افزار)" },
-      { code: "STD-03", name: "امیرحسین انصاری", major: "مهندسی کامپیوتر (شبکه)" },
-      { code: "STD-04", name: "رضا باقری", major: "مهندسی کامپیوتر (نرم‌افزار)" },
-      { code: "STD-05", name: "محمد بهرامی", major: "مهندسی برق و الکترونیک" },
-      { code: "STD-06", name: "سینا پروین", major: "مهندسی کامپیوتر (نرم‌افزار)" },
-      { code: "STD-07", name: "دانیال تاجیک", major: "مهندسی برق صنعتی" },
-      { code: "STD-08", name: "محمد تقوی", major: "حسابداری و مدیریت مالی" },
-      { code: "STD-09", name: "امیررضا جوکار", major: "مهندسی کامپیوتر (نرم‌افزار)" },
-      { code: "STD-10", name: "حسین چراغی", major: "مهندسی کامپیوتر (فناوری اطلاعات)" },
-      { code: "STD-11", name: "مهدی حسینی", major: "مهندسی برق (تاسیسات)" },
-      { code: "STD-12", name: "ابوالفضل حیدری", major: "مهندسی کامپیوتر (نرم‌افزار)" },
-      { code: "STD-13", name: "علی خادمی", major: "حسابداری و امور مالیاتی" },
-      { code: "STD-14", name: "محمدرضا خسروی", major: "مهندسی برق صنعتی" },
-      { code: "STD-15", name: "پارسا دارابی", major: "مهندسی کامپیوتر (سخت‌افزار)" },
-      { code: "STD-16", name: "احمدرضا دهقان", major: "مهندسی برق و الکترونیک" },
-      { code: "STD-17", name: "امیرمحمد رحیمی", major: "حسابداری بازرگانی" },
-      { code: "STD-18", name: "صادق رستمی", major: "مهندسی کامپیوتر (نرم‌افزار)" },
-      { code: "STD-19", name: "عرفان رضایی", major: "مهندسی کامپیوتر (هوش مصنوعی)" },
-      { code: "STD-20", name: "سید محمد زارع", major: "مهندسی برق (شبکه‌های توزیع)" },
-      { code: "STD-21", name: "امیرحسین زراعت‌کار", major: "مهندسی کامپیوتر (نرم‌افزار)" },
-      { code: "STD-22", name: "حمید سجادی", major: "مهندسی برق و ابزار دقیق" },
-      { code: "STD-23", name: "نیما شجاعی", major: "حسابداری" },
-      { code: "STD-24", name: "محمدرضا شکوهی", major: "مهندسی کامپیوتر (نرم‌افزار)" },
-      { code: "STD-25", name: "علی صادقی", major: "مهندسی کامپیوتر (شبکه)" },
-      { code: "STD-26", name: "امیرحسین طاهری", major: "مهندسی برق صنعتی" },
-      { code: "STD-27", name: "علیرضا عباسی", major: "مهندسی برق (تاسیسات)" },
-      { code: "STD-28", name: "محمدامین عزیزی", major: "حسابداری شرکت‌ها" },
-      { code: "STD-29", name: "سروش غلامی", major: "مهندسی کامپیوتر (نرم‌افزار)" },
-      { code: "STD-30", name: "میلاد فرهمند", major: "مهندسی کامپیوتر (فناوری اطلاعات)" },
-      { code: "STD-31", name: "امیررضا قاسمی", major: "مهندسی برق الکترونیک" },
-      { code: "STD-32", name: "فرهاد کریمی", major: "حسابداری" },
-      { code: "STD-33", name: "متین محمودی", major: "مهندسی کامپیوتر (سخت‌افزار)" },
-      { code: "STD-34", name: "امیرحسین مرادی", major: "مهندسی کامپیوتر (نرم‌افزار)" },
-      { code: "STD-35", name: "سید علی موسوی", major: "مهندسی کامپیوتر (نرم‌افزار)" },
-      { code: "STD-36", name: "یاسین نجفی", major: "مهندسی برق صنعتی" }
-    ];
-
-    const fields = ['f_human', 'f_psych', 'f_social', 'f_financial', 'f_market', 'f_interviews', 'f_pain', 'f_solution', 'f_advantage', 'f_evidence'];
-    let currentStudent = null;
-
-    // بارگذاری لیست دانشجویان
-    window.onload = function() {
-      const sel = document.getElementById('studentSelect');
-      students.forEach(st => {
-        const opt = document.createElement('option');
-        opt.value = st.code;
-        opt.textContent = `${st.code} — ${st.name} (${st.major})`;
-        sel.appendChild(opt);
-      });
-
-      // ذخیره‌سازی خودکار هنگام تایپ
-      fields.forEach(fid => {
-        const el = document.getElementById(fid);
-        if(el) {
-          el.addEventListener('input', () => {
-            if(currentStudent) {
-              saveCurrentStudentData();
-            }
-          });
-        }
-      });
+<script>
+    // پایگاه داده ساختاریافته تحلیل شناختی و نقاط قوت/ضعف ۳۶ دانشجو (استخراج‌شده از پرسشنامه جامع KASES و ASCENT)
+    const studentDB = {
+        "8017": { str: "شجاعت در دفاع مالی، مذاکره شفاف و اعتمادبه‌نفس در اعلام ارزش کار", weak: "کشف نیازهای پنهان و شنیدن بدون قضاوت دغدغه واقعی مشتری", mission: "گوش دادن فعال؛ ۲۰ دقیقه فقط سوال بپرس و بشنو، پیش‌داوری نکن و برای پاسخ دادن عجله نکن." },
+        "8019": { str: "تیم‌سازی، شبکه‌سازی اجتماعی و همراه کردن افراد مکمل", weak: "ترس از شروع بدون سرمایه نقدی (توقف به بهانه پول)", mission: "یک خدمت تخصصی طراحی کن که بدون ۱ ریال سرمایه نقدی و صرفاً با دانش و مهارت فعلی‌ات انجام شود." },
+        "8022": { str: "باور به مسئولیت ۱۰۰٪ آینده مالی و فرار نکردن به بهانه تورم", weak: "تنظیم توافق‌نامه مکتوب، رسمی و شفاف‌سازی شرایط کار", mission: "پیشنهادت را فقط زبانی نگو؛ حتماً یک برگ پیش‌نویس توافق کاری ۲ صفحه‌ای روی کاغذ تنظیم و ارائه کن." },
+        "8015": { str: "امید بالا، تفکر چندمسیره و بن‌بست‌شکنی در بحران", weak: "خجالت و تردید در اعلام قیمت واقعی و ترس از دست رفتن کارفرما", mission: "در انتهای مصاحبه، بدون لکنت و با افتخار بگو: «هزینه انجام این پروژه توسط من فلان مبلغ است»." },
+        "8004": { str: "هوش تیز در درک دغدغه و درد بازار هدف", weak: "پراکندگی مهارت‌ها و عدم بسته‌بندی خدمت در قالب مشخص", mission: "به جای گفتن «همه کارهای اداری/مالی را انجام می‌دهم»، فقط یک خدمت معین ۳ روزه تعریف کن." },
+        "8008": { str: "تاب‌آوری روانی، انعطاف و درس‌گرفتن سریع از موانع", weak: "ایمان به راهکارهای صفر ریالی و شروع با منابع اندک موجود", mission: "بهانه نداشتن سیستم یا دفتر را کنار بگذار؛ با گوشی همراه و یک سررسید پروژه را استارت بزن." },
+        "8023": { str: "فن بیان قوی، قدرت نفوذ کلامی و متقاعدسازی", weak: "تمرکز بر مهارت خود به جای تمرکز بر درد واقعی مشتری (تست مامان)", mission: "درباره ویژگی‌های کار خودت تعریف نکن؛ تمام تمرکزت را بگذار تا بفهمی کارفرما از چه چیزی عصبانی است." },
+        "8029": { str: "روحیه خوداتکایی و عاملیت در ایجاد بستر درآمدی شخصی", weak: "فرموله‌کردن و ساختار دادن به خروجی‌های کار", mission: "یک برگه شرح خدمات (Scope of Work) تهیه کن که خروجی‌ها و زمان‌بندی دقیق در آن ثبت شده باشد." },
+        "8028": { str: "روابط عمومی گرم و سهولت در برقراری ارتباط با کارفرمایان", weak: "شفاف‌سازی مالی و مکتوب‌کردن سهم ریسک طرفین", mission: "زمان تحویل و جریمه تأخیر را شفاف و مکتوب در پیشنهاد درج کن تا کار به فرسایش کشیده نشود." },
+        "8030": { str: "انگیزه بالا، سرسختی و پشتکار در کار عملیاتی", weak: "اعتمادبه‌نفس در طلب دستمزد متناسب با ارزش خلق‌شده", mission: "خدمتت را ارزان نفروش! ارزش افزوده‌ای که برای کارفرما ایجاد می‌کنی را محاسبه کن و دستمزد منصفانه بخواه." },
+        "8014": { str: "درک عمیق از رابطه مستقیم درآمد با ارزش‌آفرینی واقعی", weak: "تبدیل مهارت کلی به یک محصول مشخص قابل لمس برای مشتری", mission: "مهارتت را در قالب یک فایل اکسل آماده یا داشبورد مدیریتی کوچک به کارفرما نشان بده." },
+        "8010": { str: "دقت در جزییات قرارداد و چارچوب‌بندی قانونی کار", weak: "دیده‌بانی فرصت‌های بکر و کشف زوایای جدید تقاضا", mission: "در محیط کارگاه به کارهایی نگاه کن که کارفرما برایش وقت ندارد ولی حاضر است بابتش پول بدهد." },
+        "8013": { str: "پذیرش تعهد فردی و انگیزه برای استقلال اقتصادی", weak: "بهانه‌تراشی پیرامون نداشتن ابزار، سرمایه یا سابقه کاری", mission: "برو سراغ مغازه‌ای که ابزار دارد اما بلد نیست از آن استفاده کند؛ ابزار از او، کار از تو." },
+        "8021": { str: "مهارت در ارائه و نشان دادن کیفیت کار تخصصی", weak: "شنیدن بدون قضاوت و درک انگیزه‌های پنهان کارفرما", mission: "اجازه بده کارفرما ۲۰ دقیقه مداوم حرف بزند؛ هرگز حرفش را قطع نکن و قضاوت نکن." },
+        "8025": { str: "شجاعت کلامی در شروع مکالمه با افراد غریبه", weak: "تعلل در شروع و به تعویق انداختن بستن اولین توافق", mission: "کار را به فردا نینداز؛ قبل از خروج از راسته بازار باید تاریخ جلسه دوم را قطعی کرده باشی." },
+        "8006": { str: "استقامت و پیگیری مداوم در پیگیری اهداف", weak: "سقف کوتاه ذهنی در درآمدزایی و هراس از دستمزد بالا", mission: "پیشنهادی با ارزش بالاتر مطرح کن و از گفتن رقمی که فکر می‌کنی لیاقت کار توست نترس." },
+        "8020": { str: "خلاقیت ذهنی و پیدا کردن راه‌حل در بن‌بست‌های اجرایی", weak: "عدم تقسیم وظایف و واگذاری کارهای فرعی به همکار مکمل", mission: "یک بخش از کار را با مشارکت یکی از همکلاسی‌هایت جلو ببر و لذت هم‌افزایی را تجربه کن." },
+        "8009": { str: "درک مستقیم از نیاز بازار و دغدغه‌های کف خیابان", weak: "تبدیل توافقات شفاهی به تعهدات مکتوب و سنجش‌پذیر", mission: "نگذار توافق شفاهی بماند؛ روی سربرگ یا یک برگه رسمی تعهدات را بنویس و امضا بگیر." },
+        "8033": { str: "افق بلندمدت و امید به ساخت آینده مالی باکیفیت", weak: "توقف در نقطه صفر به دلیل انتظار برای رسیدن شرایط ایده‌آل", mission: "با همان امکاناتی که همین امروز در کیفت داری اولین گام کوچک را بردار؛ منتظر ایده‌آل نمان." },
+        "8012": { str: "هوش مذاکره و توانایی اقناع طرف مقابل در معامله", weak: "دقت در مشاهده میدانی عمیق و جزییات فرآیند کارفرما", mission: "قبل از باز کردن دهان برای صحبت، ۲۰ دقیقه فقط مسیر رفت‌وآمد مشتری در مغازه را تماشا کن." },
+        "8018": { str: "تاب‌آوری بالا در شنیدن پاسخ منفی و شرایط سخت", weak: "پذیرش کارهای ارزان و خجالت از ارزش‌گذاری مالی بر زمان", mission: "به کاری که زحمت زیاد دارد ولی ارزش مالی ندارد «نه» بگو و ارزش وقتت را حفظ کن." },
+        "8031": { str: "مهارت فنی و توانایی ارائه راه‌حل‌های عملیاتی", weak: "تلاش برای ارائه محصول کامل و فرار از نسخه کم‌هزینه (MVP)", mission: "یک نسخه آزمایشی ۱ ساعته از خدماتت را برای کارفرما اجرا کن تا اثر آن را با چشم ببیند." },
+        "8005": { str: "باور به اینکه پول پاداش حل مسائل واقعی مردم است", weak: "شفاف‌سازی و تعیین دقیق گام‌های اجرای پروژه", mission: "مراحل انجام خدمتت را در ۳ گام کاملاً ساده و بدون اصطلاحات پیچیده دانشگاهی بنویس." },
+        "8024": { str: "جسارت در گفتگوهای مستقیم چهره‌به‌چهره", weak: "تعهد به مستندسازی ریسک‌ها و توافقات مالی کتبی", mission: "تمامی تعهدات طرفین و شرایط فسخ را در ۳ بند شفاف روی برگه بیاور." },
+        "8003": { str: "باور قوی به عاملیت درونی و عدم تسلیم در برابر شرایط", weak: "ترس از کشف پاسخ‌های تلخ یا اعتراف به اشتباه مشتری", mission: "از کارفرما بپرس: «چرا مشتریانت سراغ رقیب سر خیابان می‌روند؟» و درد واقعی را ثبت کن." },
+        "8035": { str: "ایده‌پردازی منعطف و یافتن راه‌های جایگزین در مشکلات", weak: "قیمت‌گذاری دست‌پایین و رقابت بر سر ارزانی به جای ارزش", mission: "هرگز نگو «من ارزان‌تر از بقیه انجام می‌دهم»؛ بگو «من دقیق‌تر و سریع‌تر این کار را تحویل می‌دهم»." },
+        "8027": { str: "شناخت دقیق نبض بازار و سلیقه مشتریان در شیراز", weak: "همکاری با دیگران و اهرم‌سازی از مهارت‌های مکمل", mission: "برای تکمیل این مأموریت از یک همکلاسی با مهارت مخالف خودت به عنوان شریک کمک بگیر." },
+        "8016": { str: "شوق یادگیری، پذیرش بازخورد و انرژی جوانی", weak: "اقدام با منابع صفر و غلبه بر ترس از شروع کار بدون پشتوانه", mission: "با هزینه صفر یک خدمت کاربردی (مثل تنظیم کارپوشه یا بایگانی اسناد) را تحویل بده." },
+        "8002": { str: "دقت حقوقی و ساختاربندی مسئولیت‌ها و قراردادها", weak: "جستجوی نیازهای جدید و پنهان کارفرما که بیان نمی‌کند", mission: "در گوشه‌های انبار یا کارگاه دقیق شو و نیازی را پیدا کن که حتی خود صاحب مغازه فراموش کرده." },
+        "8011": { str: "پشتکار مداوم، تعهد به وظیفه و حضور مستمر", weak: "لکنت در اعلام مبلغ نهایی و پیشنهاد شراکت مالی", mission: "در انتهای صحبت محکم بگو: «مبلغ کارشناسی برای حل این مشکل این عدد است»." },
+        "8034": { str: "سازگاری بالا با تغییر شرایط بازار و انعطاف ذهنی", weak: "ارائه ارزش در ۳ دقیقه و پرهیز از پرحرفی خسته‌کننده", mission: "در کمتر از ۲ دقیقه اصل پیام و ارزش کار خودت را به زبان خیلی ساده بیان کن." },
+        "8007": { str: "آگاهی از واقعیت‌های کف بازار و تجربه محیطی", weak: "گوش دادن بدون قضاوت و پرهیز از پیش‌داوری سنتی", mission: "تصور نکن چون بازار را می‌شناسی همه دردهای کارفرما را می‌دانی؛ مثل یک غریبه فقط بشنو." },
+        "8032": { str: "فن بیان گیرا، شوخ‌طبعی حرفه‌ای و انرژی مثبت", weak: "تبدیل خدمات پراکنده به یک بسته منظم و سیستماتیک", mission: "خدمت خود را از حالت سفارشی خارج کن و به صورت یک بسته ۳ مرحله‌ای استاندارد تحویل بده." },
+        "8036": { str: "استقامت در شرایط سخت و عدم خستگی از موانع", weak: "متوقف نکردن کار به بهانه نداشتن لپ‌تاپ یا سرمایه", mission: "بدون نیاز به سیستم پیشرفته، با یک جدول دستی مغایرت‌های مالی صاحب مغازه را حل کن." },
+        "8026": { str: "اعتمادبه‌نفس در معاشرت و برقراری ارتباط با کارفرمایان", weak: "تنظیم متن شفاف و مکتوب کردن تعهدات مالی و کاری", mission: "هیچ کاری را بدون پیش‌فاکتور یا برگه توافق کتبی با امضای صاحب مغازه آغاز نکن." },
+        "8001": { str: "اراده جدی برای دگرگونی شرایط مالی و شغلی شخصی", weak: "شجاعت ورود به مذاکره جدی مالی و تعیین سهم خود", mission: "نقطه عطف تو این است که از کارفرما بپرسی: «اگر این سود را برایت بسازم سهم من چقدر است؟»." }
     };
 
-    function loadStudent(code) {
-      if(!code) return;
-      currentStudent = students.find(s => s.code === code);
-      if(!currentStudent) return;
+    function analyzeStudent() {
+        const fullId = document.getElementById('studentId').value.trim();
+        if (fullId.length < 4) {
+            alert("لطفاً شماره دانشجویی معتبر خود را وارد فرمایید.");
+            return;
+        }
 
-      document.getElementById('dispName').innerText = currentStudent.name;
-      document.getElementById('dispCode').innerText = currentStudent.code;
-      document.getElementById('dispMajor').innerText = currentStudent.major;
+        const last4 = fullId.slice(-4);
+        let profile = studentDB[last4];
 
-      // خواندن از حافظه محلی
-      const saved = localStorage.getItem('khod_' + code);
-      if(saved) {
-        const data = JSON.parse(saved);
-        fields.forEach(fid => {
-          document.getElementById(fid).value = data[fid] || '';
+        // در صورتی که شماره دانشجویی جدیدی خارج از اکسل باشد
+        if (!profile) {
+            profile = {
+                str: "مسئولیت‌پذیری شخصی و انگیزه برای دگرگونی شرایط مالی و ارتقای شغلی",
+                weak: "ترس از شروع بدون سرمایه اولیه و مذاکره مستقیم بر سر دستمزد کارشناسی",
+                mission: "از انگیزه و تخصصت استفاده کن، وارد بازار شو و بدون ترس از کمبود سرمایه، یک پیشنهاد مشخص ارائه بده."
+            };
+        }
+
+        document.getElementById('strengthText').innerText = profile.str;
+        document.getElementById('growthText').innerText = profile.weak;
+        document.getElementById('missionText').innerText = profile.mission;
+
+        document.getElementById('mirrorArea').style.display = 'block';
+        document.getElementById('mirrorArea').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function generateAndCopyReport() {
+        const studentId = document.getElementById('studentId').value.trim();
+        if (!studentId) {
+            alert("لطفاً ابتدا شماره دانشجویی خود را در گام اول وارد و تأیید نمایید.");
+            return;
+        }
+
+        const strength = document.getElementById('strengthText').innerText;
+        const growth = document.getElementById('growthText').innerText;
+        const mission = document.getElementById('missionText').innerText;
+
+        const aeiou_a = document.getElementById('aeiou_a').value.trim();
+        const aeiou_e = document.getElementById('aeiou_e').value.trim();
+        const aeiou_i = document.getElementById('aeiou_i').value.trim();
+        const aeiou_o = document.getElementById('aeiou_o').value.trim();
+        const aeiou_u = document.getElementById('aeiou_u').value.trim();
+
+        const biz = document.getElementById('biz_info').value.trim();
+        const pain = document.getElementById('interview_pain').value.trim();
+        const solution = document.getElementById('interview_solution').value.trim();
+        const offer = document.getElementById('proposed_offer').value.trim();
+
+        if (!biz || !pain || !offer) {
+            alert("لطفاً فیلدهای الزامی گزارش میدانی (اطلاعات کسب‌وکار، درد کشف‌شده و پیشنهاد خدمت) را تکمیل فرمایید.");
+            return;
+        }
+
+        const reportTemplate = 
+`🎓 **گزارش اقدام میدانی خودآفرینی و کشف ارزش**
+دانشکده فنی شهید باهنر شیراز | درس کارآفرینی
+مدرس: استاد خورشیدی علی‌کردی
+──────────────────────
+📌 **شناسه دانشجو:** ${studentId}
+🌟 **اهرم برتر (نقطه قوت):** ${strength}
+🎯 **پاشنه آشیل (نقطه رشد):** ${growth}
+⚔️ **فرمان مأموریت:** ${mission}
+──────────────────────
+🔍 **ماتریس رصد میدانی (AEIOU):**
+🔹 **A - فعالیت‌ها:** ${aeiou_a || 'ثبت نشده'}
+🔹 **E - محیط:** ${aeiou_e || 'ثبت نشده'}
+🔹 **I - تعاملات:** ${aeiou_i || 'ثبت نشده'}
+🔹 **O - اشیاء و ابزارها:** ${aeiou_o || 'ثبت نشده'}
+🔹 **U - کاربران:** ${aeiou_u || 'ثبت نشده'}
+──────────────────────
+🗣️ **راستی‌آزمایی رفتاری دغدغه کارفرما:**
+🏢 **صنف و موقعیت:** ${biz}
+💥 **درد و گره اصلی کارفرما:** ${pain}
+🔄 **اقدامات قبلی کارفرما:** ${solution || 'اقدامی نکرده است'}
+💡 **پیشنهاد خدمت چابک من:** ${offer}
+──────────────────────
+📷 *[۳ عکس مستند شامل: تابلوی کسب‌وکار، محیط/ابزار و حضور میدانی دانشجو ضمیمه این پیام ارسال می‌گردد]*`;
+
+        navigator.clipboard.writeText(reportTemplate).then(() => {
+            alert("✅ متن کامل گزارش با موفقیت کپی شد!\n\nحالا وارد پیام‌رسان «بله» شوید، متن را در چت استاد Paste کرده و ۳ عکس مستند خود را پیوست و ارسال فرمایید.");
+        }).catch(err => {
+            alert("خطا در کپی خودکار؛ لطفاً دسترسی مرورگر را بررسی کنید یا متن را دستی کپی نمایید.");
         });
-        showStatus('✅ پرونده با موفقیت فراخوانی شد.');
-      } else {
-        fields.forEach(fid => {
-          document.getElementById(fid).value = '';
-        });
-        showStatus('ℹ️ پرونده جدید آماده تکمیل.');
-      }
     }
+</script>
 
-    function saveCurrentStudentData() {
-      if(!currentStudent) return;
-      const data = {};
-      fields.forEach(fid => {
-        data[fid] = document.getElementById(fid).value;
-      });
-      localStorage.setItem('khod_' + currentStudent.code, JSON.stringify(data));
-      showStatus('💾 تغییرات در مرورگر ذخیره شد.');
-    }
-
-    function showStatus(txt) {
-      const el = document.getElementById('saveIndicator');
-      el.innerText = txt;
-      setTimeout(() => { el.innerText = ''; }, 3000);
-    }
-
-    // تولید متن شیک و کپی در حافظه جهت ارسال در بله
-    function copyPortfolioForBale() {
-      if(!currentStudent) {
-        alert('لطفاً ابتدا نام یا کد پرونده خود را از بالای صفحه انتخاب کنید.');
-        return;
-      }
-
-      const text = `📋 تکلیف خودآفرینی و مهندسی مسیر شغلی
-═════════════════════════
-👤 نام دانشجو: ${currentStudent.name}
-🆔 کد پرونده: ${currentStudent.code}
-📚 رشته: ${currentStudent.major}
-🏛 دانشکده: فنی و حرفه‌ای شهید باهنر شیراز
-👨‍🏫 مدرس: استاد مهندس رحیم خورشیدی
-═════════════════════════
-
-۱. ممیزی ۵ سرمایه درونی و بیرونی:
----------------------------------
-• سرمایه انسانی:
-${document.getElementById('f_human').value || '---'}
-
-• سرمایه روان‌شناختی:
-${document.getElementById('f_psych').value || '---'}
-
-• سرمایه اجتماعی و شبکه‌ای:
-${document.getElementById('f_social').value || '---'}
-
-• سرمایه مالی و ابزاری:
-${document.getElementById('f_financial').value || '---'}
-
-۲. صنف هدف و درد بازار (تحقیق شیراز):
----------------------------------
-• صنف هدف: ${document.getElementById('f_market').value || '---'}
-
-• گزارش گفتگوهای میدانی:
-${document.getElementById('f_interviews').value || '---'}
-
-• درد واقعی و ملموس بازار:
-${document.getElementById('f_pain').value || '---'}
-
-۳. سناریوی راهکار پیشنهادی (MVP):
----------------------------------
-• خدمات قابل ارائه:
-${document.getElementById('f_solution').value || '---'}
-
-• مزیت رقابتی در شیراز:
-${document.getElementById('f_advantage').value || '---'}
-
-۴. شواهد میدانی و استناد اصالت:
----------------------------------
-${document.getElementById('f_evidence').value || '---'}
-═════════════════════════`;
-
-      navigator.clipboard.writeText(text).then(() => {
-        alert('✅ متن کامل پرونده شما با موفقیت کپی شد!\n\nحالا وارد پیام‌رسان «بله» شوید و متن را در پیوی یا گروه استاد پیست (Paste) و ارسال کنید.');
-      }).catch(err => {
-        alert('خطا در کپی خودکار؛ لطفاً دسترسی کلیپ‌بورد را تایید کنید.');
-      });
-    }
-
-    // دانلود بک‌آپ آفلاین
-    function exportDataJSON() {
-      if(!currentStudent) {
-        alert('لطفاً ابتدا پرونده خود را انتخاب کنید.');
-        return;
-      }
-      const data = {
-        student: currentStudent,
-        fields: {}
-      };
-      fields.forEach(fid => {
-        data.fields[fid] = document.getElementById(fid).value;
-      });
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `Portfolio_${currentStudent.code}_${currentStudent.name.replace(/\s+/g, '_')}.json`;
-      a.click();
-    }
-  </script>
 </body>
 </html>
